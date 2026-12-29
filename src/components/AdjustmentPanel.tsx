@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   BookmarkPlus,
   Check,
@@ -8,22 +8,37 @@ import {
 } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 import {
+  CropGridOverlay,
+  CropTransform,
   CurvePoint,
   EditParameters,
   HistogramData,
   HslChannelKey,
 } from '../types/editor';
+import { CropControls } from './CropControls';
 import { HslMixer } from './HslMixer';
 import { RgbHistogram } from './RgbHistogram';
 import { ToneCurveEditor } from './ToneCurveEditor';
 
 interface AdjustmentPanelProps {
   hasActivePhoto: boolean;
+  photoWidth: number;
+  photoHeight: number;
   activePresetName: string | null;
   presetStrength: number;
   manual: EditParameters;
   effective: EditParameters;
   histogram: HistogramData | null;
+  crop: CropTransform;
+  isCropMode: boolean;
+  cropGrid: CropGridOverlay;
+  syncIncludeCrop: boolean;
+  onToggleCropMode: (active: boolean) => void;
+  onChangeCropGrid: (grid: CropGridOverlay) => void;
+  onUpdateCrop: (updater: (prev: CropTransform) => CropTransform) => void;
+  onResetCrop: () => void;
+  onToggleSyncIncludeCrop: (include: boolean) => void;
+  onStraighteningChange: (active: boolean) => void;
   onChangePresetStrength: (strength: number) => void;
   onUpdateManual: (updater: (prev: EditParameters) => EditParameters) => void;
   onUpdateCurve: (points: CurvePoint[]) => void;
@@ -105,15 +120,21 @@ const SliderRow: React.FC<SliderRowProps> = ({
 interface AccordionSectionProps {
   title: string;
   defaultOpen?: boolean;
+  forceOpen?: boolean;
   children: React.ReactNode;
 }
 
 const AccordionSection: React.FC<AccordionSectionProps> = ({
   title,
   defaultOpen = true,
+  forceOpen,
   children,
 }) => {
   const [open, setOpen] = useState(defaultOpen);
+  useEffect(() => {
+    if (forceOpen) setOpen(true);
+  }, [forceOpen]);
+
   return (
     <div className="border-b border-[#22262E]">
       <button
@@ -137,11 +158,23 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({
 
 export const AdjustmentPanel: React.FC<AdjustmentPanelProps> = ({
   hasActivePhoto,
+  photoWidth,
+  photoHeight,
   activePresetName,
   presetStrength,
   manual,
   effective,
   histogram,
+  crop,
+  isCropMode,
+  cropGrid,
+  syncIncludeCrop,
+  onToggleCropMode,
+  onChangeCropGrid,
+  onUpdateCrop,
+  onResetCrop,
+  onToggleSyncIncludeCrop,
+  onStraighteningChange,
   onChangePresetStrength,
   onUpdateManual,
   onUpdateCurve,
@@ -278,6 +311,28 @@ export const AdjustmentPanel: React.FC<AdjustmentPanelProps> = ({
           !hasActivePhoto ? 'opacity-40 pointer-events-none' : ''
         }`}
       >
+        {/* 0. Crop, Aspect Ratio & Transform */}
+        <AccordionSection
+          title={t.crop.sectionTitle}
+          defaultOpen={false}
+          forceOpen={isCropMode}
+        >
+          <CropControls
+            srcWidth={photoWidth}
+            srcHeight={photoHeight}
+            crop={crop}
+            isCropMode={isCropMode}
+            cropGrid={cropGrid}
+            syncIncludeCrop={syncIncludeCrop}
+            onToggleCropMode={onToggleCropMode}
+            onChangeCropGrid={onChangeCropGrid}
+            onUpdateCrop={onUpdateCrop}
+            onResetCrop={onResetCrop}
+            onToggleSyncIncludeCrop={onToggleSyncIncludeCrop}
+            onStraighteningChange={onStraighteningChange}
+          />
+        </AccordionSection>
+
         {/* 1. White Balance & Light */}
         <AccordionSection title={t.adjustments.sections.whiteBalanceLight} defaultOpen={true}>
           <SliderRow

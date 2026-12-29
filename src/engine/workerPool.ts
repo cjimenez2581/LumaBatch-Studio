@@ -1,4 +1,15 @@
-import { EditParameters, ExportFormat, ExportScaleMode, HistogramData } from '../types/editor';
+import {
+  CropTransform,
+  EditParameters,
+  ExportFormat,
+  ExportScaleMode,
+  HistogramData,
+} from '../types/editor';
+import {
+  drawCroppedTransformedToCanvas,
+  getCroppedOutputDimensions,
+  hasCropEdits,
+} from '../utils/cropGeometry';
 import type { WorkerRequest, WorkerResponse } from '../workers/imageProcessor.worker';
 
 export interface PreviewOutput {
@@ -295,7 +306,8 @@ class ImageWorkerPool {
     params: EditParameters,
     format: ExportFormat,
     quality: number,
-    scaleMode: ExportScaleMode
+    scaleMode: ExportScaleMode,
+    crop?: CropTransform
   ): Promise<BatchRenderOutput> {
     const jobId = ++this.jobIdCounter;
     const supportsOffscreen =
@@ -311,6 +323,7 @@ class ImageWorkerPool {
           photoId,
           sourceBlob,
           params,
+          crop,
           format,
           quality,
           scaleMode,
@@ -328,8 +341,8 @@ class ImageWorkerPool {
       }
     }
 
-    // Graceful fallback if OffscreenCanvas is unavailable: decode on main thread, process pixels in worker
-    const { pixels, width, height } = await decodeBlobToPixels(sourceBlob, scaleMode);
+    // Graceful fallback if OffscreenCanvas is unavailable: decode + crop on main thread, process pixels in worker
+    const { pixels, width, height } = await decodeBlobToPixels(sourceBlob, scaleMode, crop);
     const res = await this.enqueueBackgroundTask<
       Extract<WorkerResponse, { type: 'batchDone' }>
     >(
@@ -365,7 +378,7 @@ class ImageWorkerPool {
     c2d.putImageData(new ImageData(raw, res.width, res.height), 0, 0);
     const blob = await new Promise<Blob>((resolve, reject) => {
       canvas.toBlob(
-        (b) => (b ? resolve(b) : reject(new Error('Error al codificar imagen exportada'))),
+        (b) => (b ? resolve(b) : reject(new Error('Failed to encode exported image'))),
         format,
         format === 'image/png' ? undefined : quality / 100
       );
@@ -389,19 +402,26 @@ class ImageWorkerPool {
 
 async function decodeBlobToPixels(
   blob: Blob,
-  scaleMode: ExportScaleMode
+  scaleMode: ExportScaleMode,
+  crop?: CropTransform
 ): Promise<{ pixels: Uint8ClampedArray; width: number; height: number }> {
   const url = URL.createObjectURL(blob);
   try {
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {
       const el = new Image();
       el.onload = () => resolve(el);
-      el.onerror = () => reject(new Error('No se pudo decodificar la imagen'));
+      el.onerror = () => reject(new Error('Could not decode image'));
       el.src = url;
     });
 
-    let width = img.naturalWidth;
-    let height = img.naturalHeight;
+    const useCrop = crop && hasCropEdits(crop);
+    const preDims =
+      useCrop && crop
+        ? getCroppedOutputDimensions(img.naturalWidth, img.naturalHeight, crop)
+        : { width: img.naturalWidth, height: img.naturalHeight };
+
+    let width = preDims.width;
+    let height = preDims.height;
     if (scaleMode === '75') {
       width = Math.max(1, Math.round(width * 0.75));
       height = Math.max(1, Math.round(height * 0.75));
@@ -422,7 +442,19 @@ async function decodeBlobToPixels(
     canvas.width = width;
     canvas.height = height;
     const c2d = canvas.getContext('2d', { willReadFrequently: true })!;
-    c2d.drawImage(img, 0, 0, width, height);
+    if (useCrop && crop) {
+      drawCroppedTransformedToCanvas(
+        c2d,
+        img,
+        img.naturalWidth,
+        img.naturalHeight,
+        crop,
+        width,
+        height
+      );
+    } else {
+      c2d.drawImage(img, 0, 0, width, height);
+    }
     const data = c2d.getImageData(0, 0, width, height).data;
     return { pixels: new Uint8ClampedArray(data), width, height };
   } finally {

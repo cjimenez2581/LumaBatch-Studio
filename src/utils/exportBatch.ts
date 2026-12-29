@@ -164,7 +164,8 @@ export async function runBatchExport(
         effectiveParams,
         config.format,
         config.quality,
-        config.scaleMode
+        config.scaleMode,
+        photo.crop
       );
 
       if (signal.cancelled) return;

@@ -3,12 +3,14 @@ import {
   Check,
   CheckCircle2,
   Clock,
+  Crop,
   Layers,
   Plus,
   Trash2,
 } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 import { PhotoItem, PresetDefinition } from '../types/editor';
+import { hasCropEdits } from '../utils/cropGeometry';
 
 type StatusFilter = 'all' | 'applied' | 'pending';
 
@@ -16,6 +18,8 @@ interface FilmstripProps {
   photos: PhotoItem[];
   activePhotoId: string | null;
   presets: PresetDefinition[];
+  syncIncludeCrop: boolean;
+  onToggleSyncIncludeCrop: (include: boolean) => void;
   onSelectActive: (photoId: string) => void;
   onToggleSelection: (photoId: string) => void;
   onSelectAll: (select: boolean) => void;
@@ -29,6 +33,8 @@ export const Filmstrip: React.FC<FilmstripProps> = ({
   photos,
   activePhotoId,
   presets,
+  syncIncludeCrop,
+  onToggleSyncIncludeCrop,
   onSelectActive,
   onToggleSelection,
   onSelectAll,
@@ -153,6 +159,19 @@ export const Filmstrip: React.FC<FilmstripProps> = ({
             {allSelected ? t.filmstrip.deselectAll : t.filmstrip.selectAll}
           </button>
 
+          <label
+            title={t.filmstrip.includeCropTitle}
+            className="hidden sm:inline-flex items-center gap-1.5 px-2 py-1 text-[11px] text-[#9AA2B1] hover:text-[#E6E8EC] cursor-pointer whitespace-nowrap"
+          >
+            <input
+              type="checkbox"
+              checked={syncIncludeCrop}
+              onChange={(e) => onToggleSyncIncludeCrop(e.target.checked)}
+              className="accent-[#E5A93B] cursor-pointer"
+            />
+            <span>{t.filmstrip.includeCropLabel}</span>
+          </label>
+
           <button
             type="button"
             disabled={!activePhotoId || selectedCount === 0}
@@ -214,6 +233,15 @@ export const Filmstrip: React.FC<FilmstripProps> = ({
                 >
                   <Check className="w-3 h-3 stroke-[3]" />
                 </button>
+
+                {hasCropEdits(item.crop) && (
+                  <span
+                    title={t.filmstrip.croppedBadgeTitle}
+                    className="absolute bottom-1.5 right-1.5 w-4 h-4 rounded bg-black/70 text-[#E5A93B] flex items-center justify-center pointer-events-none"
+                  >
+                    <Crop className="w-2.5 h-2.5" />
+                  </span>
+                )}
 
                 <button
                   type="button"

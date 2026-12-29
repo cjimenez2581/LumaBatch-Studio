@@ -1,7 +1,17 @@
 /// <reference lib="webworker" />
 
 import { processImageBuffer } from '../engine/colorPipeline';
-import { EditParameters, ExportFormat, ExportScaleMode } from '../types/editor';
+import {
+  CropTransform,
+  EditParameters,
+  ExportFormat,
+  ExportScaleMode,
+} from '../types/editor';
+import {
+  drawCroppedTransformedToCanvas,
+  getCroppedOutputDimensions,
+  hasCropEdits,
+} from '../utils/cropGeometry';
 
 export type WorkerRequest =
   | {
@@ -27,6 +37,7 @@ export type WorkerRequest =
       photoId: string;
       sourceBlob: Blob;
       params: EditParameters;
+      crop?: CropTransform;
       format: ExportFormat;
       quality: number;
       scaleMode: ExportScaleMode;
@@ -171,11 +182,16 @@ ctx.onmessage = async (event: MessageEvent<WorkerRequest>) => {
     }
 
     if (msg.type === 'batchRenderBlob') {
-      // Fully off-main-thread decode -> color matrix + grain -> encode using OffscreenCanvas
+      // Fully off-main-thread decode -> geometry crop/rotate/flip/straighten -> scale -> 10-stage color -> encode
       const bitmap = await createImageBitmap(msg.sourceBlob);
+      const useCrop = msg.crop && hasCropEdits(msg.crop);
+      const preScaleDims =
+        useCrop && msg.crop
+          ? getCroppedOutputDimensions(bitmap.width, bitmap.height, msg.crop)
+          : { width: bitmap.width, height: bitmap.height };
       const { width, height } = computeTargetDimensions(
-        bitmap.width,
-        bitmap.height,
+        preScaleDims.width,
+        preScaleDims.height,
         msg.scaleMode
       );
 
@@ -183,12 +199,24 @@ ctx.onmessage = async (event: MessageEvent<WorkerRequest>) => {
       const c2d = canvas.getContext('2d', { willReadFrequently: true });
       if (!c2d) {
         bitmap.close();
-        throw new Error('No se pudo inicializar OffscreenCanvas 2D en el Web Worker.');
+        throw new Error('Could not initialize OffscreenCanvas 2D in Web Worker.');
       }
 
-      c2d.imageSmoothingEnabled = true;
-      c2d.imageSmoothingQuality = 'high';
-      c2d.drawImage(bitmap, 0, 0, width, height);
+      if (useCrop && msg.crop) {
+        drawCroppedTransformedToCanvas(
+          c2d,
+          bitmap,
+          bitmap.width,
+          bitmap.height,
+          msg.crop,
+          width,
+          height
+        );
+      } else {
+        c2d.imageSmoothingEnabled = true;
+        c2d.imageSmoothingQuality = 'high';
+        c2d.drawImage(bitmap, 0, 0, width, height);
+      }
       bitmap.close();
 
       const imageData = c2d.getImageData(0, 0, width, height);
@@ -284,7 +312,7 @@ ctx.onmessage = async (event: MessageEvent<WorkerRequest>) => {
     const res: WorkerResponse = {
       type: 'error',
       jobId: msg.jobId,
-      message: err instanceof Error ? err.message : 'Error interno en Web Worker',
+      message: err instanceof Error ? err.message : 'Internal Web Worker error',
     };
     ctx.postMessage(res);
   }

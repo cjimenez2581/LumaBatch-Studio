@@ -1,5 +1,6 @@
 import { createNeutralParams } from '../presets';
 import { PhotoItem } from '../types/editor';
+import { createDefaultCrop, normalizeCropTransform } from './cropGeometry';
 import type { StoredPhotoMeta } from './sessionDb';
 
 const PROXY_MAX_EDGE = 1280;
@@ -25,7 +26,7 @@ function loadImageElement(src: string): Promise<HTMLImageElement> {
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(`No se pudo cargar la imagen: ${src}`));
+    img.onerror = () => reject(new Error(`Could not load image: ${src}`));
     img.src = src;
   });
 }
@@ -40,7 +41,7 @@ function extractCanvasPixels(
   canvas.height = height;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) {
-    throw new Error('Contexto 2D no disponible');
+    throw new Error('2D canvas context unavailable');
   }
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
@@ -86,6 +87,7 @@ export async function createPhotoItemFromFile(file: File): Promise<PhotoItem> {
     presetStrength: 100,
     manualAdjustments: createNeutralParams(),
     customCurveOverride: null,
+    crop: createDefaultCrop(),
     status: 'pending',
     selected: true,
   };
@@ -147,6 +149,7 @@ export async function restorePhotoItemFromStored(
         }
       : neutral,
     customCurveOverride: meta.customCurveOverride ?? null,
+    crop: normalizeCropTransform(meta.crop),
     status: meta.status === 'applied' ? 'applied' : 'pending',
     selected: typeof meta.selected === 'boolean' ? meta.selected : true,
   };

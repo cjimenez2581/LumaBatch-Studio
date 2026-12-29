@@ -1,4 +1,5 @@
 import {
+  CropTransform,
   CurvePoint,
   EditParameters,
   ExportConfig,
@@ -22,6 +23,7 @@ export interface StoredPhotoMeta {
   presetStrength: number;
   manualAdjustments: EditParameters;
   customCurveOverride: CurvePoint[] | null;
+  crop?: CropTransform;
   status: 'pending' | 'applied';
   selected: boolean;
 }
@@ -30,13 +32,14 @@ export interface StoredSessionMeta {
   activePhotoId: string | null;
   selectedPresetCategory: PresetCategory | 'all';
   exportConfig?: ExportConfig;
+  syncIncludeCrop?: boolean;
 }
 
 let dbPromise: Promise<IDBDatabase> | null = null;
 
 function openDb(): Promise<IDBDatabase> {
   if (typeof indexedDB === 'undefined') {
-    return Promise.reject(new Error('IndexedDB no disponible'));
+    return Promise.reject(new Error('IndexedDB unavailable'));
   }
   if (dbPromise) return dbPromise;
 
@@ -59,7 +62,7 @@ function openDb(): Promise<IDBDatabase> {
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => {
       dbPromise = null;
-      reject(req.error ?? new Error('No se pudo abrir IndexedDB'));
+      reject(req.error ?? new Error('Could not open IndexedDB'));
     };
   });
 
@@ -69,8 +72,8 @@ function openDb(): Promise<IDBDatabase> {
 function txDone(tx: IDBTransaction): Promise<void> {
   return new Promise((resolve, reject) => {
     tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error ?? new Error('Error en transacción IndexedDB'));
-    tx.onabort = () => reject(tx.error ?? new Error('Transacción IndexedDB abortada'));
+    tx.onerror = () => reject(tx.error ?? new Error('IndexedDB transaction error'));
+    tx.onabort = () => reject(tx.error ?? new Error('IndexedDB transaction aborted'));
   });
 }
 
@@ -84,6 +87,7 @@ function photoToMeta(photo: PhotoItem, order: number): StoredPhotoMeta {
     presetStrength: photo.presetStrength,
     manualAdjustments: photo.manualAdjustments,
     customCurveOverride: photo.customCurveOverride,
+    crop: photo.crop,
     status: photo.status,
     selected: photo.selected,
   };
@@ -199,6 +203,8 @@ export async function loadSessionFromDb(): Promise<LoadedSessionData> {
         activePhotoId: rawMeta.activePhotoId ?? null,
         selectedPresetCategory: rawMeta.selectedPresetCategory ?? 'all',
         exportConfig: rawMeta.exportConfig,
+        syncIncludeCrop:
+          typeof rawMeta.syncIncludeCrop === 'boolean' ? rawMeta.syncIncludeCrop : false,
       }
     : null;
 

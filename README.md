@@ -13,9 +13,9 @@ The application is structured into four decoupled client-side layers that run en
 1. **Workspace UI (`React 19` · `TypeScript` · `Tailwind CSS v4` · `Automatic i18n`)**
    - **Automatic Language Detection (`src/i18n/`)**: Zero hardcoded UI labels. Automatically detects the user's browser language (`navigator.languages` / `navigator.language`, listening to `languagechange` events) with full English (`en`) and Spanish (`es`) dictionaries, syncs `<html lang>` and `document.title`, and provides a compact `EN`/`ES` switcher in the top bar.
    - **Preset Catalog**: Instant search, compact category dropdown with preset counts, and collapsible accordions that start collapsed by default (automatically expanding the category containing the active preset).
-   - **Interactive Viewer**: Split-screen **Before / After** comparator, *Edited* and *Original* modes, hold-to-compare *View Original* toggle, zoom, pan, and drag-and-drop import zone.
-   - **Darkroom Adjustment Panel**: Live RGB + Luminance histogram, global preset intensity slider (0–100%), interactive Tone Curve editor (monotone cubic spline), 8-band HSL Color Mixer, Split Toning, analog Film Grain, and optical Vignette.
-   - **Filmstrip**: Multi-select controls, filters (*All / Applied / Pending*), one-click batch sync, and a two-step **Clear session** control.
+   - **Interactive Viewer & Crop Mode**: Split-screen **Before / After** comparator, *Edited* and *Original* modes, hold-to-compare *View Original* toggle, zoom, pan, drag-and-drop import zone, and a non-destructive interactive **Crop Mode** (shortcut `R`) with 8 corner/edge handles, composition grids (*Rule of Thirds*, *Golden Ratio*, *Diagonal*), and real-time cropped output pixel dimensions.
+   - **Darkroom Adjustment Panel**: Live RGB + Luminance histogram, global preset intensity slider (0–100%), **Crop & Transform** controls (13 aspect ratios including custom `W:H`, aspect lock, orientation swap, ±90° rotation, H/V mirror flips, `-45°..+45°` straighten with automatic zero-black-corner clamping), interactive Tone Curve editor (monotone cubic spline), 8-band HSL Color Mixer, Split Toning, analog Film Grain, and optical Vignette.
+   - **Filmstrip**: Multi-select controls, filters (*All / Applied / Pending*), optional **Include crop** toggle when batch-syncing, cropped thumbnail indicator, and a two-step **Clear session** control.
 
 2. **Hybrid GPU + Parallel Processing Engine**
    - **WebGL GPU Shader Engine (`src/engine/webglRenderer.ts`)**: Runs all 10 stages of the deterministic color pipeline directly on the GPU in `< 2 ms` for zero-lag response while dragging sliders, curves, or HSL controls, with automatic fallback to Canvas 2D.
@@ -29,7 +29,7 @@ The application is structured into four decoupled client-side layers that run en
    - **`localStorage`**: Stores custom **My Presets** recipes (with JSON import/export) and optional manual language override.
 
 4. **Batch Export Engine (`src/utils/exportBatch.ts`)**
-   - Parallel full-resolution export to **JPEG**, **PNG**, or **WebP** with configurable quality, scaling (`Original`, `75%`, `50%`, `2048px`, `1080px`), filename prefix, real-time progress bar, and instant cancellation.
+   - Parallel full-resolution export applying exact non-destructive geometry (rotation, flips, straighten, and crop extraction) before scaling (`Original`, `75%`, `50%`, `2048px`, `1080px`) and 10-stage color grading in **JPEG**, **PNG**, or **WebP**, with quality control, filename prefix, live progress bar, and instant cancellation.
    - Supports packaging into a **`.ZIP`** archive (`JSZip`) or saving directly to a local directory via the **File System Access API** (with automatic fallback to `.ZIP` in unsupported browsers).
 
 ---
@@ -92,18 +92,20 @@ Also includes a **My Presets** category to save, reuse, import, and export custo
     ├── workers/
     │   └── imageProcessor.worker.ts     # Dedicated worker for histograms, thumbnails, and export
     ├── utils/
+    │   ├── cropGeometry.ts              # Pure crop/aspect/rotation/straighten math & Canvas projection
     │   ├── sessionDb.ts                 # Private local persistence layer using IndexedDB
     │   ├── samplePhotos.ts              # Image decoding and IndexedDB session rehydration
     │   └── exportBatch.ts               # Parallel batch exporter to .ZIP (JSZip) or local folder
     └── components/
         ├── TopBar.tsx                   # Action bar, language switcher, and export progress
         ├── PresetPanel.tsx              # Collapsible catalog with instant search & category filter
-        ├── ImageViewer.tsx              # Interactive WebGL viewer with Before/After comparator
+        ├── ImageViewer.tsx              # Interactive WebGL viewer, Before/After & Crop Mode
         ├── AdjustmentPanel.tsx          # Right-hand darkroom controls panel
+        ├── CropControls.tsx             # Aspect ratios, ±90° rotation, mirror flips & straighten
         ├── RgbHistogram.tsx             # Real-time RGB + Luminance histogram
         ├── ToneCurveEditor.tsx          # Interactive spline tone curve editor
         ├── HslMixer.tsx                 # 8-band HSL color mixer
-        ├── Filmstrip.tsx                # Bottom filmstrip, multi-select, and clear session
+        ├── Filmstrip.tsx                # Bottom filmstrip, batch crop toggle & clear session
         └── ExportModal.tsx              # Batch export settings and progress modal
 ```
 

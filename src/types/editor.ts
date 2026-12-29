@@ -106,6 +106,40 @@ export interface PresetDefinition {
   params: EditParameters;
 }
 
+export type CropAspectPreset =
+  | 'original'
+  | 'free'
+  | '1:1'
+  | '4:5'
+  | '3:4'
+  | '2:3'
+  | '5:4'
+  | '4:3'
+  | '3:2'
+  | '16:9'
+  | '9:16'
+  | '21:9'
+  | 'custom';
+
+export type CropGridOverlay = 'thirds' | 'golden' | 'diagonal' | 'none';
+
+export interface CropTransform {
+  x: number; // 0 to 1 (left edge in coarse-rotated base frame)
+  y: number; // 0 to 1 (top edge in coarse-rotated base frame)
+  width: number; // 0.05 to 1
+  height: number; // 0.05 to 1
+  aspectPreset: CropAspectPreset;
+  customAspect: {
+    width: number;
+    height: number;
+  };
+  aspectLocked: boolean;
+  rotation90: 0 | 90 | 180 | 270;
+  straighten: number; // -45 to +45 degrees
+  flipH: boolean;
+  flipV: boolean;
+}
+
 export interface PhotoItem {
   id: string;
   name: string;
@@ -126,6 +160,7 @@ export interface PhotoItem {
   presetStrength: number; // 0 to 100
   manualAdjustments: EditParameters;
   customCurveOverride: CurvePoint[] | null;
+  crop: CropTransform;
   status: 'pending' | 'applied';
   selected: boolean;
 }

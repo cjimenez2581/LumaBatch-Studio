@@ -1,4 +1,6 @@
 import {
+  CropAspectPreset,
+  CropGridOverlay,
   ExportFormat,
   ExportScaleMode,
   HslChannelKey,
@@ -157,6 +159,38 @@ export interface TranslationDictionary {
     appliedStatus: string;
     pendingStatus: string;
     addPhotos: string;
+    includeCropLabel: string;
+    includeCropTitle: string;
+    croppedBadgeTitle: string;
+  };
+  crop: {
+    sectionTitle: string;
+    cropModeButton: string;
+    cropModeTitle: string;
+    doneButton: string;
+    doneTitle: string;
+    resetCrop: string;
+    resetCropTitle: string;
+    aspectRatioLabel: string;
+    lockAspectTitle: string;
+    unlockAspectTitle: string;
+    swapOrientationTitle: string;
+    customWidthAria: string;
+    customHeightAria: string;
+    transformLabel: string;
+    rotateLeftTitle: string;
+    rotateRightTitle: string;
+    flipHorizontalTitle: string;
+    flipVerticalTitle: string;
+    straightenLabel: string;
+    gridLabel: string;
+    gridAria: string;
+    outputDimensions: string;
+    dragHint: string;
+    includeInBatchLabel: string;
+    includeInBatchHint: string;
+    aspects: Record<CropAspectPreset, string>;
+    grids: Record<CropGridOverlay, string>;
   };
   exportModal: {
     title: string;
@@ -215,8 +249,11 @@ export interface TranslationDictionary {
     manualReset: string;
     photoReset: string;
     appliedToAll: string;
+    appliedToAllWithCrop: string;
     presetAppliedToBatch: string;
     appliedToSelected: string;
+    appliedToSelectedWithCrop: string;
+    cropReset: string;
     customPresetSubtitle: string;
     customPresetDescription: string;
     presetSaved: string;
@@ -486,6 +523,57 @@ const ES_TRANSLATIONS: TranslationDictionary = {
     appliedStatus: 'Aplicado',
     pendingStatus: 'Pendiente',
     addPhotos: 'Añadir fotos',
+    includeCropLabel: 'Incluir recorte',
+    includeCropTitle: 'Incluir recorte, proporción y rotación al sincronizar el lote',
+    croppedBadgeTitle: 'Recorte o transformación activa',
+  },
+  crop: {
+    sectionTitle: 'Recorte y Encuadre',
+    cropModeButton: 'Recortar',
+    cropModeTitle: 'Activar o salir del modo recorte interactivo (atajo R)',
+    doneButton: 'Listo',
+    doneTitle: 'Confirmar recorte y volver a la vista normal (Enter)',
+    resetCrop: 'Restablecer encuadre',
+    resetCropTitle: 'Volver al fotograma original sin perder ajustes de color',
+    aspectRatioLabel: 'Relación de aspecto',
+    lockAspectTitle: 'Bloquear proporción',
+    unlockAspectTitle: 'Desbloquear proporción (libre)',
+    swapOrientationTitle: 'Invertir orientación (horizontal / vertical)',
+    customWidthAria: 'Ancho de proporción personalizada',
+    customHeightAria: 'Alto de proporción personalizada',
+    transformLabel: 'Rotación y espejo',
+    rotateLeftTitle: 'Rotar 90° a la izquierda',
+    rotateRightTitle: 'Rotar 90° a la derecha',
+    flipHorizontalTitle: 'Voltear horizontalmente (espejo)',
+    flipVerticalTitle: 'Voltear verticalmente (espejo)',
+    straightenLabel: 'Enderezar',
+    gridLabel: 'Rejilla',
+    gridAria: 'Tipo de rejilla compositiva',
+    outputDimensions: '{w} × {h} px',
+    dragHint: 'Arrastra esquinas o bordes · Enter para finalizar · Esc para salir',
+    includeInBatchLabel: 'Incluir recorte al sincronizar lote',
+    includeInBatchHint: 'Aplica proporción y giro centrados en cada foto destino',
+    aspects: {
+      original: 'Original',
+      free: 'Libre',
+      '1:1': '1:1 (Cuadrado)',
+      '4:5': '4:5 (Retrato IG)',
+      '3:4': '3:4 (Vertical)',
+      '2:3': '2:3 (35mm Vertical)',
+      '5:4': '5:4 (Editorial)',
+      '4:3': '4:3 (Clásico)',
+      '3:2': '3:2 (35mm)',
+      '16:9': '16:9 (Panorámico)',
+      '9:16': '9:16 (Historia / Reel)',
+      '21:9': '21:9 (Cinemascope)',
+      custom: 'Personalizada',
+    },
+    grids: {
+      thirds: 'Tercios',
+      golden: 'Áurea',
+      diagonal: 'Diagonal',
+      none: 'Sin rejilla',
+    },
   },
   exportModal: {
     title: 'Exportación en Lote a Resolución Completa',
@@ -554,8 +642,11 @@ const ES_TRANSLATIONS: TranslationDictionary = {
     manualReset: 'Ajustes manuales restablecidos',
     photoReset: 'Foto restablecida a original',
     appliedToAll: 'Ajustes aplicados a todo el lote ({count} fotos)',
+    appliedToAllWithCrop: 'Ajustes y recorte aplicados a todo el lote ({count} fotos)',
     presetAppliedToBatch: '«{name}» aplicado a todo el lote ({count} fotos)',
     appliedToSelected: 'Ajustes aplicados a {count} fotos seleccionadas',
+    appliedToSelectedWithCrop: 'Ajustes y recorte aplicados a {count} fotos seleccionadas',
+    cropReset: 'Encuadre restablecido al fotograma original',
     customPresetSubtitle: 'Preset personalizado',
     customPresetDescription: 'Receta guardada por el usuario desde el panel de ajustes.',
     presetSaved: 'Preset guardado: «{name}»',
@@ -816,6 +907,57 @@ const EN_TRANSLATIONS: TranslationDictionary = {
     appliedStatus: 'Applied',
     pendingStatus: 'Pending',
     addPhotos: 'Add photos',
+    includeCropLabel: 'Include crop',
+    includeCropTitle: 'Include crop, aspect ratio, and rotation when syncing batch',
+    croppedBadgeTitle: 'Active crop or transform',
+  },
+  crop: {
+    sectionTitle: 'Crop & Transform',
+    cropModeButton: 'Crop',
+    cropModeTitle: 'Toggle interactive crop mode (shortcut R)',
+    doneButton: 'Done',
+    doneTitle: 'Finish cropping and return to preview (Enter)',
+    resetCrop: 'Reset crop',
+    resetCropTitle: 'Restore full original frame without changing color edits',
+    aspectRatioLabel: 'Aspect ratio',
+    lockAspectTitle: 'Lock aspect ratio',
+    unlockAspectTitle: 'Unlock aspect ratio (freeform)',
+    swapOrientationTitle: 'Swap orientation (landscape / portrait)',
+    customWidthAria: 'Custom aspect width',
+    customHeightAria: 'Custom aspect height',
+    transformLabel: 'Rotate & flip',
+    rotateLeftTitle: 'Rotate 90° counter-clockwise',
+    rotateRightTitle: 'Rotate 90° clockwise',
+    flipHorizontalTitle: 'Flip horizontally (mirror)',
+    flipVerticalTitle: 'Flip vertically',
+    straightenLabel: 'Straighten',
+    gridLabel: 'Grid',
+    gridAria: 'Composition grid overlay',
+    outputDimensions: '{w} × {h} px',
+    dragHint: 'Drag corners or edges · Enter to finish · Esc to exit',
+    includeInBatchLabel: 'Include crop on batch sync',
+    includeInBatchHint: 'Centers aspect ratio & rotation cleanly on each target photo',
+    aspects: {
+      original: 'Original',
+      free: 'Freeform',
+      '1:1': '1:1 (Square)',
+      '4:5': '4:5 (IG Portrait)',
+      '3:4': '3:4 (Portrait)',
+      '2:3': '2:3 (35mm Portrait)',
+      '5:4': '5:4 (Editorial)',
+      '4:3': '4:3 (Classic)',
+      '3:2': '3:2 (35mm)',
+      '16:9': '16:9 (Widescreen)',
+      '9:16': '9:16 (Story / Reel)',
+      '21:9': '21:9 (Cinemascope)',
+      custom: 'Custom',
+    },
+    grids: {
+      thirds: 'Thirds',
+      golden: 'Golden',
+      diagonal: 'Diagonal',
+      none: 'None',
+    },
   },
   exportModal: {
     title: 'Full-Resolution Batch Export',
@@ -884,8 +1026,11 @@ const EN_TRANSLATIONS: TranslationDictionary = {
     manualReset: 'Manual adjustments reset',
     photoReset: 'Photo reset to original',
     appliedToAll: 'Adjustments applied to entire batch ({count} photos)',
+    appliedToAllWithCrop: 'Adjustments and crop applied to entire batch ({count} photos)',
     presetAppliedToBatch: '"{name}" applied to entire batch ({count} photos)',
     appliedToSelected: 'Adjustments applied to {count} selected photos',
+    appliedToSelectedWithCrop: 'Adjustments and crop applied to {count} selected photos',
+    cropReset: 'Crop reset to original frame',
     customPresetSubtitle: 'Custom preset',
     customPresetDescription: 'User recipe saved from the adjustment panel.',
     presetSaved: 'Preset saved: "{name}"',

@@ -144,16 +144,16 @@ function defineParams(overrides: DeepPartialParams): EditParameters {
  */
 export const BUILT_IN_PRESETS: PresetDefinition[] = [
   // =========================================================================
-  // CATEGORÍA 1: FOTOGRAFÍA SUBMARINA (UNDERWATER) - 8 Presets (#1-#8)
+  // CATEGORY 1: UNDERWATER PHOTOGRAPHY - 8 Presets (#1-#8)
   // =========================================================================
   {
     id: 'uw-shallow-reef',
     number: 1,
     name: 'Shallow Reef',
-    subtitle: 'Arrecife Somero · 0–5m',
+    subtitle: 'Shallow Reef · 0–5m',
     category: 'underwater',
     description:
-      'Restaura tonos cálidos en aguas someras con luz natural, recuperando rojos y corales con curva S suave.',
+      'Restores warm reds and corals lost in shallow water while keeping crisp turquoise clarity and clean skin tones.',
     params: defineParams({
       temperature: 16,
       tint: 10,
@@ -183,10 +183,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'uw-deep-blue',
     number: 2,
     name: 'Deep Blue / Dive',
-    subtitle: 'Azul Profundo · 6–20m',
+    subtitle: 'Deep Blue · 6–20m',
     category: 'underwater',
     description:
-      'Compensación cromática intensiva para inmersiones profundas con fuerte absorción roja y dominancia cian/azul.',
+      'Compensates heavy red-spectrum attenuation at depth with strong dehaze (+28), clarity (+35), and rich warm recovery.',
     params: defineParams({
       temperature: 28,
       tint: 16,
@@ -216,10 +216,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'uw-sunray-light',
     number: 3,
     name: 'Sunray & Light',
-    subtitle: 'Rayos de Sol',
+    subtitle: 'Sunbeams & Clarity',
     category: 'underwater',
     description:
-      'Realza contraluces y haces solares filtrándose en el agua con turquesas cálidos y viñeta natural.',
+      'Enhances god rays breaking through the ocean surface with luminous highlights, golden beams, and gentle edge framing.',
     params: defineParams({
       temperature: 14,
       tint: 6,
@@ -244,10 +244,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'uw-coral-pop',
     number: 4,
     name: 'Coral Pop',
-    subtitle: 'Explosión Coralina',
+    subtitle: 'Coral Color Boost',
     category: 'underwater',
     description:
-      'Destaca la biodiversidad marina impulsando rojos, naranjas, amarillos y magentas sobre aguas controladas.',
+      'Boosts crimson, magenta, and orange coral reefs while moderating cyan and blue water casts.',
     params: defineParams({
       temperature: 12,
       tint: 12,
@@ -269,10 +269,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'uw-abyssal-mono',
     number: 5,
     name: 'Abyssal Monochrome',
-    subtitle: 'Monocromo Marino',
+    subtitle: 'Marine Monochrome',
     category: 'underwater',
     description:
-      'Blanco y negro artístico bajo el agua enfatizando siluetas, textura de superficie y negros profundos.',
+      'Artistic underwater black and white emphasizing silhouettes, surface texture, and deep abyssal blacks.',
     params: defineParams({
       bwEnabled: true,
       bwMixer: { red: 45, green: 35, blue: 20 },
@@ -298,10 +298,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'uw-tropical-turquoise',
     number: 6,
     name: 'Tropical Lagoon',
-    subtitle: 'Turquesa Cristal · Snorkel',
+    subtitle: 'Crystal Turquoise · Snorkel',
     category: 'underwater',
     description:
-      'Luminosidad caribeña para aguas turquesas cristalinas con arena cálida, sombras abiertas y cian limpio.',
+      'Caribbean brightness for crystal-clear turquoise water with warm sand, open shadows, and clean cyan tones.',
     params: defineParams({
       temperature: 10,
       tint: 4,
@@ -325,10 +325,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'uw-kelp-emerald',
     number: 7,
     name: 'Kelp Forest',
-    subtitle: 'Aguas Verdes · Agua Fría',
+    subtitle: 'Green Water · Cold Dive',
     category: 'underwater',
     description:
-      'Neutraliza la dominancia verdosa de aguas frías mediante tinte magenta (+20), realce dorado en algas y dehaze (+26).',
+      'Neutralizes cold-water green casts using magenta tint (+20), golden kelp accents, and atmospheric dehaze (+26).',
     params: defineParams({
       temperature: 18,
       tint: 20,
@@ -351,10 +351,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'uw-wreck-mystery',
     number: 8,
     name: 'Sunken Wreck',
-    subtitle: 'Pecio Profundo · Dramático',
+    subtitle: 'Deep Wreck · Dramatic',
     category: 'underwater',
     description:
-      'Contraste profundo azul-acero con dehaze intenso (+32), micro-contraste estructural y viñeta inmersiva para pecios y pelágicos.',
+      'Deep steel-blue contrast with strong dehaze (+32), structural micro-contrast, and immersive vignette for wrecks and pelagics.',
     params: defineParams({
       temperature: 6,
       tint: 8,
@@ -387,17 +387,17 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
   },
 
   // =========================================================================
-  // CATEGORÍA 2: BOUDOIR & RETRATO ÍNTIMO - 8 Presets (#9-#16)
+  // CATEGORY 2: BOUDOIR & INTIMATE PORTRAIT - 8 Presets (#9-#16)
   // =========================================================================
   {
     id: 'boudoir-warm-fine-art',
     number: 9,
     name: 'Warm Fine Art / Editorial Boudoir',
-    subtitle: 'Preset de Referencia Exacto',
+    subtitle: 'Exact Reference Preset',
     category: 'boudoir',
     featured: true,
     description:
-      'Estética boudoir cálida y analógica formato medio: altas luces cremosas, negros aterciopelados (Y=12), piel dorada radiante y grano Portra.',
+      'Warm medium-format analog boudoir aesthetic: creamy highlights, velvety blacks (Y=12), radiant golden skin, and Portra grain.',
     params: defineParams({
       temperature: 14,
       tint: 5,
@@ -448,10 +448,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'boudoir-timeless-noir',
     number: 10,
     name: 'Timeless Noir',
-    subtitle: 'Blanco y Negro Boudoir',
+    subtitle: 'Boudoir Black & White',
     category: 'boudoir',
     description:
-      'Monocromo atemporal con piel suave, mezcla de canal verde luminosa y negros mate delicados.',
+      'Timeless monochrome with smooth skin tones, luminous green channel mix, and delicate matte blacks.',
     params: defineParams({
       bwEnabled: true,
       bwMixer: { red: 40, green: 42, blue: 18 },
@@ -478,10 +478,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'boudoir-moody-golden',
     number: 11,
     name: 'Moody Golden Hour',
-    subtitle: 'Ámbar Íntimo',
+    subtitle: 'Intimate Amber',
     category: 'boudoir',
     description:
-      'Calidez ámbar envolvente en sombras con contraste cinematográfico y altas luces controladas.',
+      'Enveloping amber warmth in shadows with cinematic contrast and controlled highlights.',
     params: defineParams({
       temperature: 24,
       tint: 6,
@@ -511,10 +511,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'boudoir-soft-linen',
     number: 12,
     name: 'Soft Linen / Fine Art Light',
-    subtitle: 'High-Key Etéreo',
+    subtitle: 'Ethereal High-Key',
     category: 'boudoir',
     description:
-      'Luminosidad aireada, tonos pastel suaves y difusión delicada ideal para lencería clara y luz de ventana.',
+      'Airy luminosity, soft pastel tones, and delicate diffusion ideal for light linen and window portraits.',
     params: defineParams({
       temperature: 8,
       tint: 4,
@@ -542,10 +542,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'boudoir-cinematic-velvet',
     number: 13,
     name: 'Cinematic Velvet',
-    subtitle: 'Sombras Frías · Piel Cálida',
+    subtitle: 'Cool Shadows · Warm Skin',
     category: 'boudoir',
     description:
-      'Contraste editorial profundo con curva levantada, sombras azul terciopelo y pieles doradas cálidas.',
+      'Deep editorial contrast with lifted matte curve, cool velvet-blue shadows, and warm golden skin tones.',
     params: defineParams({
       temperature: 10,
       tint: 2,
@@ -577,10 +577,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'boudoir-rose-silk',
     number: 14,
     name: 'Rose Silk',
-    subtitle: 'Seda Rosada · Delicado',
+    subtitle: 'Blush Silk · Delicate',
     category: 'boudoir',
     description:
-      'Matiz rosado sutil en altas luces, piel durazno luminosa, negros aterciopelados (Y=10) y difusión fina.',
+      'Subtle rose tint in highlights, luminous peach skin, velvety blacks (Y=10), and fine optical softness.',
     params: defineParams({
       temperature: 6,
       tint: 8,
@@ -622,10 +622,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'boudoir-chiaroscuro-bronze',
     number: 15,
     name: 'Chiaroscuro Bronze',
-    subtitle: 'Claroscuro · Bronce',
+    subtitle: 'Chiaroscuro · Bronze',
     category: 'boudoir',
     description:
-      'Iluminación low-key escultórica (-0.22 EV) con reflejos bronce cálidos, sombras profundas y viñeta íntima.',
+      'Sculptural low-key lighting (-0.22 EV) with warm bronze speculars, deep shadows, and intimate vignetting.',
     params: defineParams({
       temperature: 16,
       tint: 4,
@@ -660,10 +660,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'boudoir-morning-window',
     number: 16,
     name: 'Morning Window',
-    subtitle: 'Luz de Ventana · Neutro',
+    subtitle: 'Window Light · Neutral',
     category: 'boudoir',
     description:
-      'Luz matutina limpia y cremosa sin dominante amarilla intensa, sombras abiertas (+20) y textura de piel suave.',
+      'Clean, creamy morning daylight without heavy yellow cast, open shadows (+20), and soft skin rendering.',
     params: defineParams({
       temperature: 4,
       tint: 2,
@@ -691,16 +691,16 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
   },
 
   // =========================================================================
-  // CATEGORÍA 3: FILM & VINTAGE (ESTILO PELÍCULA) - 8 Presets (#17-#24)
+  // CATEGORY 3: FILM & VINTAGE - 8 Presets (#17-#24)
   // =========================================================================
   {
     id: 'film-portra-400',
     number: 17,
     name: 'Portra 400 Classic',
-    subtitle: 'Película 35mm Clásica',
+    subtitle: 'Classic 35mm Negative',
     category: 'film',
     description:
-      'Reproducción fiel de película negativa con pieles cremosas, sombras abiertas y grano fino de 35mm.',
+      'Faithful color negative film emulation with creamy skin tones, open shadows, and fine 35mm grain.',
     params: defineParams({
       temperature: 8,
       tint: 2,
@@ -732,10 +732,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'film-kodak-gold',
     number: 18,
     name: 'Kodak Gold Nostalgia',
-    subtitle: 'Cálido Retro · Grano Denso',
+    subtitle: 'Warm Retro · Rich Grain',
     category: 'film',
     description:
-      'Rojos y amarillos soleados, sombras bronce nostálgicas y grano denso de verano analógico.',
+      'Sun-drenched reds and yellows, nostalgic bronze shadows, and dense analog summer grain.',
     params: defineParams({
       temperature: 16,
       tint: 4,
@@ -774,10 +774,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'film-fuji-astia',
     number: 19,
     name: 'Fuji Astia / Soft Film',
-    subtitle: 'Pastel Suave · Verdes Fríos',
+    subtitle: 'Soft Pastel · Cool Greens',
     category: 'film',
     description:
-      'Diapositiva suave con tonos de piel delicados, verdes pastel desaturados, sombras frías y contraste contenido.',
+      'Soft slide film aesthetic with delicate skin tones, desaturated pastel greens, cool shadows, and restrained contrast.',
     params: defineParams({
       temperature: -2,
       tint: 4,
@@ -808,10 +808,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'film-teal-orange',
     number: 20,
     name: 'Cinematic Teal & Orange',
-    subtitle: 'Cine Blockbuster',
+    subtitle: 'Blockbuster Cinema',
     category: 'film',
     description:
-      'Separación cromática cinematográfica con sombras azul-turquesa (205°), luces cálidas naranja (38°) y alto contraste.',
+      'Cinematic color separation pairing cool teal shadows (205 deg) with warm orange highlights (38 deg) and bold contrast.',
     params: defineParams({
       temperature: 4,
       tint: -2,
@@ -850,10 +850,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'film-retro-matte-70s',
     number: 21,
     name: 'Retro Matte 70s',
-    subtitle: 'Mate Extremo · Sepia 70s',
+    subtitle: 'Heavy Matte · 70s Sepia',
     category: 'film',
     description:
-      'Curva mate intensa con negros elevados a Y=25, pátina cálida sepia, desaturación vintage y grano grueso.',
+      'Strong matte tone curve lifting blacks to Y=25, warm sepia patina, vintage desaturation, and coarse film grain.',
     params: defineParams({
       temperature: 18,
       tint: 4,
@@ -891,10 +891,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'film-cinestill-800t',
     number: 22,
     name: 'CineStill 800T',
-    subtitle: 'Tungsteno · Halación Nocturna',
+    subtitle: 'Tungsten · Night Halation',
     category: 'film',
     description:
-      'Emulsión balanceada a tungsteno (-14) con sombras cian-verde, luces cálidas con matiz rojizo y grano de cine 35mm.',
+      'Tungsten-balanced cinema stock (-14 temp) with cyan-green shadows, warm reddish highlights, and 35mm motion-picture grain.',
     params: defineParams({
       temperature: -14,
       tint: -2,
@@ -934,10 +934,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'film-ilford-hp5',
     number: 23,
     name: 'Ilford HP5 Plus',
-    subtitle: 'B&W 400 · Grano Clásico',
+    subtitle: 'B&W 400 · Classic Grain',
     category: 'film',
     description:
-      'Película documental blanco y negro de amplia latitud en sombras, medios tonos ricos y grano orgánico de haluro de plata.',
+      'Documentary black-and-white film with wide shadow latitude, rich midtones, and organic silver-halide grain.',
     params: defineParams({
       bwEnabled: true,
       bwMixer: { red: 38, green: 40, blue: 22 },
@@ -964,10 +964,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'film-kodachrome-64',
     number: 24,
     name: 'Kodachrome 64',
-    subtitle: 'Diapositiva · Colores Ricos',
+    subtitle: 'Slide Film · Rich Color',
     category: 'film',
     description:
-      'Diapositiva clásica de archivo con rojos intensos, amarillos dorados, azules cobalto profundos y negros firmes.',
+      'Archival slide film aesthetic with rich reds, golden yellows, deep cobalt blues, and crisp blacks.',
     params: defineParams({
       temperature: 6,
       tint: 2,
@@ -1000,16 +1000,16 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
   },
 
   // =========================================================================
-  // CATEGORÍA 4: LIFESTYLE & LUZ NATURAL - 8 Presets (#25-#32)
+  // CATEGORY 4: LIFESTYLE & NATURAL LIGHT - 8 Presets (#25-#32)
   // =========================================================================
   {
     id: 'life-natural-daylight',
     number: 25,
     name: 'Natural Daylight',
-    subtitle: 'Luz Natural Equilibrada',
+    subtitle: 'Balanced Natural Light',
     category: 'lifestyle',
     description:
-      'Acabado limpio y fiel al color real con micro-contraste sutil (+8) y claridad equilibrada (+12).',
+      'Clean, true-to-life natural finish with subtle micro-contrast (+8) and balanced clarity (+12).',
     params: defineParams({
       temperature: 2,
       tint: 0,
@@ -1024,10 +1024,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'life-warm-sunkissed',
     number: 26,
     name: 'Warm Sun-kissed',
-    subtitle: 'Dorado Solar',
+    subtitle: 'Golden Sunlight',
     category: 'lifestyle',
     description:
-      'Baña la escena en luz dorada de tarde con altas luces cálidas (+12) y vibrancia solar (+14).',
+      'Bathes the scene in late-afternoon golden light with warm highlights (+12) and sunny vibrance (+14).',
     params: defineParams({
       temperature: 12,
       tint: 2,
@@ -1049,10 +1049,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'life-high-key-airy',
     number: 27,
     name: 'High-Key / Bright & Airy',
-    subtitle: 'Luminoso y Aireado',
+    subtitle: 'Bright & Airy',
     category: 'lifestyle',
     description:
-      'Exposición elevada (+0.35), sombras abiertas (+28) y negros levantados (+15) para interiores diáfanos.',
+      'Elevated exposure (+0.35 EV), open shadows (+28), and lifted blacks (+15) for bright, airy interiors.',
     params: defineParams({
       temperature: 4,
       tint: 2,
@@ -1070,10 +1070,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'life-dark-moody',
     number: 28,
     name: 'Dark & Moody Interior',
-    subtitle: 'Atmósfera Terrosa Profunda',
+    subtitle: 'Deep Earthy Atmosphere',
     category: 'lifestyle',
     description:
-      'Subexposición dramática (-0.25), sombras densas y paleta terrosa desaturada para interiores editoriales.',
+      'Moody underexposure (-0.25 EV), dense shadows, and a muted earthy palette for editorial interiors.',
     params: defineParams({
       temperature: 6,
       tint: 0,
@@ -1101,10 +1101,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'life-matte-mono',
     number: 29,
     name: 'Classic Matte Monochrome',
-    subtitle: 'Monocromo Mate Neutro',
+    subtitle: 'Neutral Matte Monochrome',
     category: 'lifestyle',
     description:
-      'Conversión monocromática equilibrada con negros suavemente lavados y matiz cálido apenas perceptible.',
+      'Balanced monochrome conversion with softly lifted matte blacks and a whisper-subtle warm tint.',
     params: defineParams({
       bwEnabled: true,
       bwMixer: { red: 36, green: 44, blue: 20 },
@@ -1137,10 +1137,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'life-coastal-breeze',
     number: 30,
     name: 'Coastal Breeze',
-    subtitle: 'Brisa Costera · Verano',
+    subtitle: 'Coastal Breeze · Summer',
     category: 'lifestyle',
     description:
-      'Paleta veraniega luminosa con cielos aguamarina suaves, luces arenosas cálidas y verdes relajados.',
+      'Bright summer palette featuring soft aquamarine skies, warm sandy highlights, and relaxed foliage greens.',
     params: defineParams({
       temperature: 6,
       tint: 0,
@@ -1163,10 +1163,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'life-urban-coffee',
     number: 31,
     name: 'Urban Coffee',
-    subtitle: 'Café de Barrio · Cálido',
+    subtitle: 'Neighborhood Cafe · Warm',
     category: 'lifestyle',
     description:
-      'Estilo editorial cotidiano con sombras moca, negros ligeramente mate (Y=10) y azules suavizados para cafeterías.',
+      'Everyday editorial warmth with mocha shadows, gentle matte blacks (Y=10), and calmed blues for cafe scenes.',
     params: defineParams({
       temperature: 10,
       tint: 3,
@@ -1202,10 +1202,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'life-clean-documentary',
     number: 32,
     name: 'Clean Documentary',
-    subtitle: 'Documental Fiel · Prensa',
+    subtitle: 'True Documentary · Press',
     category: 'lifestyle',
     description:
-      'Color honesto de reportaje con rango dinámico recuperado (-20 luces, +18 sombras) y micro-contraste definido.',
+      'Honest photojournalistic color with recovered dynamic range (-20 highlights, +18 shadows) and crisp micro-contrast.',
     params: defineParams({
       temperature: 0,
       tint: 0,
@@ -1222,16 +1222,16 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
   },
 
   // =========================================================================
-  // CATEGORÍA 5: BODAS Y EDITORIAL (WEDDING & FINE ART) - 8 Presets (#33-#40)
+  // CATEGORY 5: WEDDING & EDITORIAL - 8 Presets (#33-#40)
   // =========================================================================
   {
     id: 'wedding-ivory-vows',
     number: 33,
     name: 'Ivory Vows',
-    subtitle: 'Marfil Nupcial',
+    subtitle: 'Bridal Ivory',
     category: 'wedding',
     description:
-      'Blancos limpios y cremosos, piel luminosa suave, sombras abiertas (+18) y curva mate delicada para ceremonias.',
+      'Clean creamy whites, radiant soft skin, open shadows (+18), and a delicate matte curve tailored for ceremonies.',
     params: defineParams({
       temperature: 6,
       tint: 3,
@@ -1268,10 +1268,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'wedding-editorial-champagne',
     number: 34,
     name: 'Editorial Champagne',
-    subtitle: 'Revista Nupcial · Cálido',
+    subtitle: 'Bridal Magazine · Warm',
     category: 'wedding',
     description:
-      'Estética editorial nupcial con calidez champán (+10), altas luces comprimidas (-24) y Split Toning dorado sutil.',
+      'Editorial bridal finish with champagne warmth (+10), rolled-off highlights (-24), and subtle golden split toning.',
     params: defineParams({
       temperature: 10,
       tint: 4,
@@ -1313,10 +1313,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'wedding-garden-romance',
     number: 35,
     name: 'Garden Romance',
-    subtitle: 'Jardín Romántico · Salvia',
+    subtitle: 'Garden Romance · Sage',
     category: 'wedding',
     description:
-      'Verdes botánicos oliva/salvia desaturados, piel natural radiante y contraste aireado para bodas en exteriores.',
+      'Desaturated olive and sage botanical greens, radiant natural skin, and airy contrast for outdoor weddings.',
     params: defineParams({
       temperature: 8,
       tint: 3,
@@ -1346,10 +1346,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'wedding-classic-chapel-bw',
     number: 36,
     name: 'Classic Chapel B&W',
-    subtitle: 'Ceremonia Monocromo',
+    subtitle: 'Ceremony Monochrome',
     category: 'wedding',
     description:
-      'Blanco y negro ceremonial de rango tonal amplio con detalle fino en encajes, contraste elegante y grano 35mm.',
+      'Wide-tonality ceremonial black and white preserving delicate lace detail, elegant contrast, and fine 35mm grain.',
     params: defineParams({
       bwEnabled: true,
       bwMixer: { red: 38, green: 44, blue: 18 },
@@ -1378,10 +1378,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'wedding-golden-reception',
     number: 37,
     name: 'Golden Reception',
-    subtitle: 'Recepción Dorada · Velas',
+    subtitle: 'Candlelight Reception',
     category: 'wedding',
     description:
-      'Calidez íntima para luces de velas y guirnaldas nocturnas con recuperación de altas luces (-28) y sombras bronce.',
+      'Intimate warmth for candlelight and string-light receptions with highlight recovery (-28) and bronze shadows.',
     params: defineParams({
       temperature: 18,
       tint: 5,
@@ -1415,10 +1415,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'wedding-velvet-twilight',
     number: 38,
     name: 'Velvet Twilight',
-    subtitle: 'Hora Azul · Elegante',
+    subtitle: 'Blue Hour · Elegant',
     category: 'wedding',
     description:
-      'Equilibra el crepúsculo azul zafiro en sombras (215°/10%) con pieles cálidas y luces de salón suaves.',
+      'Balances sapphire-blue twilight shadows (215 deg / 10%) with warm skin tones and gentle venue highlights.',
     params: defineParams({
       temperature: -4,
       tint: 4,
@@ -1452,10 +1452,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'wedding-fine-art-medium',
     number: 39,
     name: 'Fine Art Medium Format',
-    subtitle: 'Formato Medio · Fuji 400H',
+    subtitle: 'Medium Format · Fuji 400H',
     category: 'wedding',
     description:
-      'Estética híbrida de formato medio con verdes pastel aireados, piel luminosa, transición suave en blancos y matiz cian sutil.',
+      'Hybrid medium-format aesthetic with airy pastel greens, luminous skin, smooth white roll-off, and subtle cyan undertone.',
     params: defineParams({
       temperature: 2,
       tint: 3,
@@ -1493,10 +1493,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'wedding-tuscany-sun',
     number: 40,
     name: 'Tuscany Sun',
-    subtitle: 'Sol Toscano · Destino',
+    subtitle: 'Tuscan Sun · Destination',
     category: 'wedding',
     description:
-      'Calidez mediterránea para bodas al aire libre con tonos oliva y terracota suaves, altas luces doradas y negros cremosos.',
+      'Mediterranean warmth for outdoor weddings with soft olive and terracotta tones, golden highlights, and creamy blacks.',
     params: defineParams({
       temperature: 14,
       tint: 4,
@@ -1531,16 +1531,16 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
   },
 
   // =========================================================================
-  // CATEGORÍA 6: NOCTURNA Y NEÓN URBANO (NIGHT & STREET) - 8 Presets (#41-#48)
+  // CATEGORY 6: NIGHT & URBAN NEON - 8 Presets (#41-#48)
   // =========================================================================
   {
     id: 'night-tokyo-neon',
     number: 41,
     name: 'Tokyo Neon',
-    subtitle: 'Neón Urbano · Cian y Magenta',
+    subtitle: 'Urban Neon · Cyan & Magenta',
     category: 'night',
     description:
-      'Sombras azul-cian profundas, impulso de neones magenta y cian, y recuperación de farolas (-32).',
+      'Deep blue-cyan shadows, boosted magenta and cyan neon signage, and streetlamp highlight recovery (-32).',
     params: defineParams({
       temperature: -10,
       tint: 10,
@@ -1577,10 +1577,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'night-midnight-blade',
     number: 42,
     name: 'Midnight Blade',
-    subtitle: 'Cian Nocturno · Lluvia',
+    subtitle: 'Night Cyan · Rain',
     category: 'night',
     description:
-      'Estética cinematográfica nocturna con balance frío (-14), claridad marcada (+24), dehaze y alto contraste.',
+      'Nocturnal neo-noir aesthetic with cool white balance (-14), crisp clarity (+24), dehaze, and strong contrast.',
     params: defineParams({
       temperature: -14,
       tint: -4,
@@ -1617,10 +1617,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'night-amber-streetlights',
     number: 43,
     name: 'Amber Streetlights',
-    subtitle: 'Farolas Ámbar · Cine Urbano',
+    subtitle: 'Amber Sodium · Street Film',
     category: 'night',
     description:
-      'Equilibra el sodio urbano cálido con sombras azul acero, negros profundos y grano nocturno realista.',
+      'Balances warm urban sodium lamps against steel-blue shadows, deep blacks, and authentic night film grain.',
     params: defineParams({
       temperature: 10,
       tint: 2,
@@ -1657,10 +1657,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'night-after-hours-matte',
     number: 44,
     name: 'After Hours Matte',
-    subtitle: 'Nocturna Editorial Mate',
+    subtitle: 'Editorial Night Matte',
     category: 'night',
     description:
-      'Atmósfera nocturna suave con negros lavados (Y=14), contraste contenido y desaturación cinematográfica.',
+      'Moody late-night atmosphere with lifted matte blacks (Y=14), restrained contrast, and cinematic desaturation.',
     params: defineParams({
       temperature: -6,
       tint: 2,
@@ -1698,10 +1698,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'night-nocturne-noir',
     number: 45,
     name: 'Nocturne Noir',
-    subtitle: 'Callejero B&W · ISO 3200',
+    subtitle: 'Street B&W · ISO 3200',
     category: 'night',
     description:
-      'Blanco y negro nocturno de alto impacto con contraste dramático (+38), claridad (+28) y grano empujado.',
+      'High-impact pushed street black and white with dramatic contrast (+38), clarity (+28), and gritty ISO 3200 grain.',
     params: defineParams({
       bwEnabled: true,
       bwMixer: { red: 44, green: 36, blue: 20 },
@@ -1733,10 +1733,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'night-cyber-emerald',
     number: 46,
     name: 'Cyber Emerald',
-    subtitle: 'Lluvia Neón · Verde Esmeralda',
+    subtitle: 'Neon Rain · Emerald Green',
     category: 'night',
     description:
-      'Sombras verde esmeralda cinematográficas (152°/16%) combinadas con reflejos cálidos y claridad urbana (+22).',
+      'Cinematic emerald-green shadows (152 deg / 16%) paired with warm specular reflections and urban clarity (+22).',
     params: defineParams({
       temperature: -8,
       tint: -12,
@@ -1770,10 +1770,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'night-blue-hour-city',
     number: 47,
     name: 'Blue Hour Skyline',
-    subtitle: 'Hora Azul · Horizonte',
+    subtitle: 'Blue Hour · Skyline',
     category: 'night',
     description:
-      'Cielo azul cobalto limpio para horizontes urbanos al anochecer con ventanas doradas y dehaze arquitectónico (+18).',
+      'Clean cobalt twilight skies for city skylines with golden illuminated windows and architectural dehaze (+18).',
     params: defineParams({
       temperature: -10,
       tint: 2,
@@ -1803,10 +1803,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'night-crimson-alley',
     number: 48,
     name: 'Crimson Alley',
-    subtitle: 'Rojo Carmesí · Callejón',
+    subtitle: 'Crimson Neon · Alley',
     category: 'night',
     description:
-      'Impulsa letreros rojos y luces de freno carmesí sobre sombras índigo oscuras y contraste dramático.',
+      'Pushes crimson signs and tail lights over deep indigo shadows with dramatic nocturnal contrast.',
     params: defineParams({
       temperature: -6,
       tint: 8,
@@ -1841,16 +1841,16 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
   },
 
   // =========================================================================
-  // CATEGORÍA 7: PAISAJE Y AVENTURA (LANDSCAPE & NATURE) - 8 Presets (#49-#56)
+  // CATEGORY 7: LANDSCAPE & ADVENTURE - 8 Presets (#49-#56)
   // =========================================================================
   {
     id: 'land-alpine-emerald',
     number: 49,
     name: 'Alpine Emerald',
-    subtitle: 'Bosque Esmeralda · Montaña',
+    subtitle: 'Emerald Forest · Mountain',
     category: 'landscape',
     description:
-      'Verdes profundos de montaña, cielos cobalto nítidos y recuperación de neblina atmosférica (+22).',
+      'Deep alpine greens, crisp cobalt skies, and atmospheric haze removal (+22) for mountain vistas.',
     params: defineParams({
       temperature: -4,
       tint: 2,
@@ -1872,10 +1872,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'land-golden-canyon',
     number: 50,
     name: 'Golden Canyon',
-    subtitle: 'Atardecer Dorado · Relieve',
+    subtitle: 'Golden Sunset · Relief',
     category: 'landscape',
     description:
-      'Calidez épica en rocas y arena (+18), realce de naranjas/rojos, recuperación de cielo (-26) y contraste rico.',
+      'Epic sunset warmth on rock and sand (+18), boosted oranges and reds, sky recovery (-26), and rich contrast.',
     params: defineParams({
       temperature: 18,
       tint: 6,
@@ -1904,10 +1904,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'land-nordic-mist',
     number: 51,
     name: 'Nordic Mist',
-    subtitle: 'Niebla Nórdica · Desaturado',
+    subtitle: 'Nordic Mist · Muted',
     category: 'landscape',
     description:
-      'Tonos fríos desaturados (-18), sombras abiertas y atmósfera brumosa suave para climas nublados y costa.',
+      'Cool desaturated tones (-18), open shadows, and soft misty atmosphere for overcast highlands and coastlines.',
     params: defineParams({
       temperature: -10,
       tint: 0,
@@ -1941,10 +1941,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'land-dramatic-horizon',
     number: 52,
     name: 'Dramatic Horizon',
-    subtitle: 'Horizonte HDR Natural',
+    subtitle: 'Natural HDR Horizon',
     category: 'landscape',
     description:
-      'Rango dinámico expandido (-38 luces, +28 sombras) con claridad (+26), dehaze (+20) y curva S marcada.',
+      'Expanded dynamic range (-38 highlights, +28 shadows) with crisp clarity (+26), dehaze (+20), and a bold S-curve.',
     params: defineParams({
       temperature: 4,
       tint: 2,
@@ -1978,10 +1978,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'land-autumn-woods',
     number: 53,
     name: 'Autumn Woods',
-    subtitle: 'Bosque Otoñal · Cobre',
+    subtitle: 'Autumn Woods · Copper',
     category: 'landscape',
     description:
-      'Desplaza amarillos hacia cobre/ámbar, convierte verdes en musgo cálido y añade profundidad terrosa.',
+      'Shifts yellows toward rich copper and amber, warms foliage into golden moss, and adds earthy depth.',
     params: defineParams({
       temperature: 14,
       tint: 4,
@@ -2011,10 +2011,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'land-glacier-crisp',
     number: 54,
     name: 'Glacier Crisp',
-    subtitle: 'Glaciar · Nieve y Hielo',
+    subtitle: 'Glacier · Snow & Ice',
     category: 'landscape',
     description:
-      'Blancos limpios para nieve (+14), balance ártico frío (-12), profundidad glaciar en cianes y nitidez de alta montaña.',
+      'Clean snow whites (+14), cool arctic white balance (-12), deep glacial cyans, and crisp high-altitude detail.',
     params: defineParams({
       temperature: -12,
       tint: 0,
@@ -2037,10 +2037,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'land-desert-dunes',
     number: 55,
     name: 'Desert Dunes',
-    subtitle: 'Dunas · Arena y Ocre',
+    subtitle: 'Dunes · Sand & Ochre',
     category: 'landscape',
     description:
-      'Esculpe relieves de arena con tonos ocre y terracota cálidos, cielos suaves y resplandor dorado en altas luces.',
+      'Sculpts wind-swept dunes with warm ochre and terracotta tones, soft skies, and a golden highlight glow.',
     params: defineParams({
       temperature: 16,
       tint: 4,
@@ -2078,10 +2078,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'land-volcanic-mono',
     number: 56,
     name: 'Volcanic Monochrome',
-    subtitle: 'Paisaje B&W · Fine Art',
+    subtitle: 'Landscape B&W · Fine Art',
     category: 'landscape',
     description:
-      'Blanco y negro clásico de paisaje con cielos dramáticos oscurecidos, negros obsidiana y fuerte micro-contraste.',
+      'Classic fine-art landscape monochrome with darkened dramatic skies, obsidian blacks, and strong micro-contrast.',
     params: defineParams({
       bwEnabled: true,
       bwMixer: { red: 46, green: 32, blue: 22 },
@@ -2108,16 +2108,16 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
   },
 
   // =========================================================================
-  // CATEGORÍA 8: GASTRONOMÍA Y PRODUCTO (FOOD & COMMERCIAL) - 8 Presets (#57-#64)
+  // CATEGORY 8: FOOD & PRODUCT - 8 Presets (#57-#64)
   // =========================================================================
   {
     id: 'food-crisp-bistro',
     number: 57,
     name: 'Crisp Bistro',
-    subtitle: 'Bistró Luminoso · Vajilla',
+    subtitle: 'Bright Bistro · Tableware',
     category: 'food',
     description:
-      'Blancos limpios neutros para platos, micro-contraste apetitoso (+16) y tonos cálidos frescos.',
+      'Clean neutral whites for tableware, appetizing micro-contrast (+16), and fresh warm culinary tones.',
     params: defineParams({
       temperature: 4,
       tint: 2,
@@ -2140,10 +2140,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'food-dark-table',
     number: 58,
     name: 'Dark Table / Rustic',
-    subtitle: 'Mesa Oscura · Claroscuro',
+    subtitle: 'Dark Table · Chiaroscuro',
     category: 'food',
     description:
-      'Claroscuro gastronómico (-0.20 EV, sombras -16, viñeta -22) que esculpe texturas de pan, vino y madera.',
+      'Editorial culinary chiaroscuro (-0.20 EV, shadows -16, vignette -22) sculpting rustic bread, wine, and wood textures.',
     params: defineParams({
       temperature: 8,
       tint: 2,
@@ -2173,10 +2173,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'food-fresh-citrus',
     number: 59,
     name: 'Fresh Citrus & Greens',
-    subtitle: 'Fresco Natural · Vibrante',
+    subtitle: 'Fresh Natural · Vibrant',
     category: 'food',
     description:
-      'Frescura y luminosidad para frutas, ensaladas y bebidas impulsando verdes y amarillos limpios.',
+      'Bright, crisp vitality for fruit, salads, and drinks boosting clean botanical greens and citrus yellows.',
     params: defineParams({
       temperature: 4,
       tint: 0,
@@ -2199,10 +2199,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'food-espresso-roast',
     number: 60,
     name: 'Espresso & Roast',
-    subtitle: 'Tostado Cálido · Café',
+    subtitle: 'Warm Roast · Coffee',
     category: 'food',
     description:
-      'Paleta profunda para café, cacao y repostería con sombras tabaco, calidez (+14) y azules neutralizados.',
+      'Rich palette for coffee, cacao, and pastries with tobacco shadows, inviting warmth (+14), and muted blues.',
     params: defineParams({
       temperature: 14,
       tint: 4,
@@ -2238,10 +2238,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'food-clean-studio',
     number: 61,
     name: 'Clean Studio Product',
-    subtitle: 'Catálogo Neutro · E-Commerce',
+    subtitle: 'Neutral Catalog · E-Commerce',
     category: 'food',
     description:
-      'Fidelidad cromática comercial con balance neutro exacto, blancos puros (+10) y nitidez de producto (+14).',
+      'Commercial color accuracy with exact neutral balance, crisp whites (+10), and clean product clarity (+14).',
     params: defineParams({
       temperature: 0,
       tint: 0,
@@ -2261,10 +2261,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'food-artisan-bakery',
     number: 62,
     name: 'Artisan Bakery',
-    subtitle: 'Panadería · Dorado Suave',
+    subtitle: 'Bakery · Soft Golden Crust',
     category: 'food',
     description:
-      'Resalta cortezas doradas, harinas y bollería con calidez acogedora (+10), altas luces suaves y textura fina (+14).',
+      'Highlights golden crusts, flour dust, and pastries with inviting warmth (+10), soft highlights, and fine texture (+14).',
     params: defineParams({
       temperature: 10,
       tint: 3,
@@ -2292,10 +2292,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'food-luxury-cosmetics',
     number: 63,
     name: 'Luxury Cosmetics',
-    subtitle: 'Cosmética · Editorial',
+    subtitle: 'Cosmetics · Editorial',
     category: 'food',
     description:
-      'Acabado pulido de estudio para perfumes y cosmética con brillos nacarados, sombras sedosas y saturación elegante.',
+      'Polished studio finish for fragrances and beauty products with pearlescent highlights, silky shadows, and refined saturation.',
     params: defineParams({
       temperature: 2,
       tint: 2,
@@ -2325,10 +2325,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'food-cocktail-lounge',
     number: 64,
     name: 'Cocktail Lounge',
-    subtitle: 'Coctelería · Barra Nocturna',
+    subtitle: 'Mixology · Night Bar',
     category: 'food',
     description:
-      'Atmósfera de barra nocturna con destellos en cristal y hielo (+12), tonos ámbar/rubí intensos y viñeta profunda.',
+      'Moody cocktail-bar atmosphere with sparkling glass and ice highlights (+12), rich amber/ruby tones, and deep vignette.',
     params: defineParams({
       temperature: 8,
       tint: 4,
@@ -2362,16 +2362,16 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
   },
 
   // =========================================================================
-  // CATEGORÍA 9: ARQUITECTURA Y MINIMALISMO (ARCHITECTURE) - 8 Presets (#65-#72)
+  // CATEGORY 9: ARCHITECTURE & MINIMALISM - 8 Presets (#65-#72)
   // =========================================================================
   {
     id: 'arch-concrete-brutalist',
     number: 65,
     name: 'Concrete Brutalist',
-    subtitle: 'Hormigón Brutalista',
+    subtitle: 'Brutalist Concrete',
     category: 'architecture',
     description:
-      'Desaturación estructural (-30), micro-contraste arquitectónico (+32) y tonos minerales neutros-fríos.',
+      'Structural desaturation (-30), architectural micro-contrast (+32), and cool neutral mineral concrete tones.',
     params: defineParams({
       temperature: -6,
       tint: 0,
@@ -2400,10 +2400,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'arch-scandi-minimal',
     number: 66,
     name: 'Scandi Minimal',
-    subtitle: 'Minimalismo Nórdico',
+    subtitle: 'Nordic Minimalism',
     category: 'architecture',
     description:
-      'Espacios diáfanos luminosos (+0.20 EV), sombras limpias (+22) y saturación contenida con maderas suaves.',
+      'Bright, airy interiors (+0.20 EV) with clean lifted shadows (+22), restrained saturation, and soft natural timber.',
     params: defineParams({
       temperature: 2,
       tint: 0,
@@ -2426,10 +2426,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'arch-steel-glass',
     number: 67,
     name: 'Steel & Glass',
-    subtitle: 'Acero y Cristal · Urbano',
+    subtitle: 'Steel & Glass · Urban',
     category: 'architecture',
     description:
-      'Realza fachadas de vidrio y metal con balance frío (-12), azules profundos y contraste geométrico.',
+      'Enhances glass and metal facades with cool balance (-12), deep architectural blues, and sharp geometric contrast.',
     params: defineParams({
       temperature: -12,
       tint: -2,
@@ -2460,10 +2460,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'arch-warm-travertine',
     number: 68,
     name: 'Warm Travertine',
-    subtitle: 'Piedra y Sol · Mediterráneo',
+    subtitle: 'Limestone & Sun · Mediterranean',
     category: 'architecture',
     description:
-      'Destaca piedra caliza, adobe y geometría solar mediterránea con sombras suaves y azules contenidos.',
+      'Celebrates sunlit limestone, plaster, and Mediterranean architectural geometry with soft shadows and calm skies.',
     params: defineParams({
       temperature: 12,
       tint: 2,
@@ -2493,10 +2493,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'arch-geometric-mono',
     number: 69,
     name: 'Architectural Mono',
-    subtitle: 'B&W Geométrico · Galería',
+    subtitle: 'Geometric B&W · Gallery',
     category: 'architecture',
     description:
-      'Monocromo de galería de alto contraste (+40) con mezcla de canal azul que oscurece cielos y resalta formas.',
+      'High-contrast gallery monochrome (+40) with heavy blue-channel weighting that darkens skies and carves structural lines.',
     params: defineParams({
       bwEnabled: true,
       bwMixer: { red: 30, green: 30, blue: 40 },
@@ -2525,10 +2525,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'arch-terracotta-modern',
     number: 70,
     name: 'Terracotta Modern',
-    subtitle: 'Terracota · Bauhaus',
+    subtitle: 'Terracotta · Bauhaus',
     category: 'architecture',
     description:
-      'Realza fachadas de arcilla, ladrillo y arquitectura solar con naranjas óxido intensos, cielo azul profundo y líneas limpias.',
+      'Elevates clay, brick, and sunlit modernist facades with rich rust oranges, deep blue skies, and crisp lines.',
     params: defineParams({
       temperature: 10,
       tint: 4,
@@ -2551,10 +2551,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'arch-zen-wood',
     number: 71,
     name: 'Zen Timber',
-    subtitle: 'Madera Japonesa · Wabi-Sabi',
+    subtitle: 'Japanese Timber · Wabi-Sabi',
     category: 'architecture',
     description:
-      'Interiores orgánicos serenos con maderas de cedro naturales, negros suavemente mate (Y=10) y verdes desaturados.',
+      'Serene organic interiors with warm natural cedar wood, gentle matte blacks (Y=10), and quiet desaturated greens.',
     params: defineParams({
       temperature: 8,
       tint: 2,
@@ -2584,10 +2584,10 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'arch-high-contrast-silver',
     number: 72,
     name: 'Silver Gelatin Arch',
-    subtitle: 'Plata Gelatina · B&W Puro',
+    subtitle: 'Silver Gelatin · Pure B&W',
     category: 'architecture',
     description:
-      'Monocromo puro de museo sin grano con blancos puros (+16), sombras arquitectónicas limpias y claridad geométrica (+28).',
+      'Pure grainless museum silver-gelatin monochrome with bright whites (+16), clean shadows, and crisp geometric clarity (+28).',
     params: defineParams({
       bwEnabled: true,
       bwMixer: { red: 34, green: 38, blue: 28 },

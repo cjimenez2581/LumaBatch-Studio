@@ -19,6 +19,8 @@ import {
 } from './presets';
 import {
   BatchProgress,
+  CropGridOverlay,
+  CropTransform,
   CurvePoint,
   EditParameters,
   ExportConfig,
@@ -27,6 +29,11 @@ import {
   PresetCategory,
   PresetDefinition,
 } from './types/editor';
+import {
+  adaptCropForTargetPhoto,
+  createDefaultCrop,
+  hasCropEdits,
+} from './utils/cropGeometry';
 import { runBatchExport } from './utils/exportBatch';
 import {
   createPhotoItemFromFile,
@@ -115,6 +122,12 @@ export default function App() {
   const [isGeneratingThumbnails, setIsGeneratingThumbnails] = useState(false);
   const thumbnailCacheRef = useRef<Map<string, Record<string, string>>>(new Map());
 
+  // Interactive Crop, Aspect Ratio & Transform UI state
+  const [isCropMode, setIsCropMode] = useState(false);
+  const [cropGrid, setCropGrid] = useState<CropGridOverlay>('thirds');
+  const [isStraightening, setIsStraightening] = useState(false);
+  const [syncIncludeCrop, setSyncIncludeCrop] = useState(false);
+
   // Export modal & batch state
   const [exportOpen, setExportOpen] = useState(false);
   const [exportConfig, setExportConfig] = useState<ExportConfig>({
@@ -159,17 +172,20 @@ export default function App() {
     activePhotoId: string | null;
     selectedPresetCategory: PresetCategory | 'all';
     exportConfig: ExportConfig;
+    syncIncludeCrop: boolean;
   }>({
     photos,
     activePhotoId,
     selectedPresetCategory,
     exportConfig,
+    syncIncludeCrop,
   });
   latestStateRef.current = {
     photos,
     activePhotoId,
     selectedPresetCategory,
     exportConfig,
+    syncIncludeCrop,
   };
 
   // Restore saved local session (photos, active selection, presets & edits) from IndexedDB on boot
@@ -206,8 +222,11 @@ export default function App() {
         if (sessionMeta?.exportConfig) {
           setExportConfig(sessionMeta.exportConfig);
         }
+        if (typeof sessionMeta?.syncIncludeCrop === 'boolean') {
+          setSyncIncludeCrop(sessionMeta.syncIncludeCrop);
+        }
       } catch (err) {
-        console.warn('No se pudo restaurar la sesión desde IndexedDB:', err);
+        console.warn('Could not restore session from IndexedDB:', err);
       } finally {
         if (mounted) {
           sessionRestoredRef.current = true;
@@ -228,12 +247,13 @@ export default function App() {
         activePhotoId,
         selectedPresetCategory,
         exportConfig,
+        syncIncludeCrop,
       }).catch(() => {
         // Ignore transient quota/background errors
       });
     }, 300);
     return () => window.clearTimeout(timer);
-  }, [photos, activePhotoId, selectedPresetCategory, exportConfig]);
+  }, [photos, activePhotoId, selectedPresetCategory, exportConfig, syncIncludeCrop]);
 
   // Flush pending lightweight metadata immediately when leaving or hiding the page
   useEffect(() => {
@@ -244,6 +264,7 @@ export default function App() {
         activePhotoId: s.activePhotoId,
         selectedPresetCategory: s.selectedPresetCategory,
         exportConfig: s.exportConfig,
+        syncIncludeCrop: s.syncIncludeCrop,
       }).catch(() => {});
     };
     const onVisChange = () => {
@@ -315,7 +336,7 @@ export default function App() {
       })
       .catch((err) => {
         if (cancelled) return;
-        console.error('Error en worker de histograma/vista previa:', err);
+        console.error('Preview/histogram worker error:', err);
         setIsRenderingPreview(false);
       });
 
@@ -443,7 +464,8 @@ export default function App() {
         const hasEdits =
           presetId !== null ||
           hasManualEdits(photo.manualAdjustments) ||
-          photo.customCurveOverride !== null;
+          photo.customCurveOverride !== null ||
+          hasCropEdits(photo.crop);
         return {
           ...photo,
           presetId,
@@ -462,7 +484,9 @@ export default function App() {
         ...photo,
         presetStrength: strength,
         status:
-          (photo.presetId && strength > 0) || hasManualEdits(photo.manualAdjustments)
+          (photo.presetId && strength > 0) ||
+          hasManualEdits(photo.manualAdjustments) ||
+          hasCropEdits(photo.crop)
             ? 'applied'
             : 'pending',
       }));
@@ -477,7 +501,8 @@ export default function App() {
         const applied =
           photo.presetId !== null ||
           hasManualEdits(nextManual) ||
-          photo.customCurveOverride !== null;
+          photo.customCurveOverride !== null ||
+          hasCropEdits(photo.crop);
         return {
           ...photo,
           manualAdjustments: nextManual,
@@ -487,6 +512,41 @@ export default function App() {
     },
     [updateActivePhoto]
   );
+
+  const handleUpdateCrop = useCallback(
+    (updater: (prev: CropTransform) => CropTransform) => {
+      updateActivePhoto((photo) => {
+        const nextCrop = updater(photo.crop);
+        const applied =
+          photo.presetId !== null ||
+          hasManualEdits(photo.manualAdjustments) ||
+          photo.customCurveOverride !== null ||
+          hasCropEdits(nextCrop);
+        return {
+          ...photo,
+          crop: nextCrop,
+          status: applied ? 'applied' : 'pending',
+        };
+      });
+    },
+    [updateActivePhoto]
+  );
+
+  const handleResetCrop = useCallback(() => {
+    updateActivePhoto((photo) => {
+      const nextCrop = createDefaultCrop();
+      const applied =
+        photo.presetId !== null ||
+        hasManualEdits(photo.manualAdjustments) ||
+        photo.customCurveOverride !== null;
+      return {
+        ...photo,
+        crop: nextCrop,
+        status: applied ? 'applied' : 'pending',
+      };
+    });
+    showToast(t.toasts.cropReset);
+  }, [updateActivePhoto, showToast, t]);
 
   const handleUpdateCurve = useCallback(
     (points: CurvePoint[]) => {
@@ -511,18 +571,20 @@ export default function App() {
       ...photo,
       manualAdjustments: createNeutralParams(),
       customCurveOverride: null,
-      status: photo.presetId ? 'applied' : 'pending',
+      status: photo.presetId || hasCropEdits(photo.crop) ? 'applied' : 'pending',
     }));
     showToast(t.toasts.manualReset);
   }, [updateActivePhoto, showToast, t]);
 
   const handleResetActive = useCallback(() => {
+    setIsCropMode(false);
     updateActivePhoto((photo) => ({
       ...photo,
       presetId: null,
       presetStrength: 100,
       manualAdjustments: createNeutralParams(),
       customCurveOverride: null,
+      crop: createDefaultCrop(),
       status: 'pending',
     }));
     showToast(t.toasts.photoReset);
@@ -536,23 +598,34 @@ export default function App() {
     const clonedCurve = activePhoto.customCurveOverride
       ? activePhoto.customCurveOverride.map((pt) => ({ ...pt }))
       : null;
-    const applied =
+    const hasColorEdits =
       activePhoto.presetId !== null ||
       hasManualEdits(clonedManual) ||
       clonedCurve !== null;
 
     setPhotos((prev) =>
-      prev.map((item) => ({
-        ...item,
-        presetId: activePhoto.presetId,
-        presetStrength: activePhoto.presetStrength,
-        manualAdjustments: JSON.parse(JSON.stringify(clonedManual)),
-        customCurveOverride: clonedCurve ? clonedCurve.map((pt) => ({ ...pt })) : null,
-        status: applied ? 'applied' : 'pending',
-      }))
+      prev.map((item) => {
+        const nextCrop = syncIncludeCrop
+          ? adaptCropForTargetPhoto(activePhoto.crop, item.width, item.height)
+          : item.crop;
+        const applied = hasColorEdits || hasCropEdits(nextCrop);
+        return {
+          ...item,
+          presetId: activePhoto.presetId,
+          presetStrength: activePhoto.presetStrength,
+          manualAdjustments: JSON.parse(JSON.stringify(clonedManual)),
+          customCurveOverride: clonedCurve ? clonedCurve.map((pt) => ({ ...pt })) : null,
+          crop: nextCrop,
+          status: applied ? 'applied' : 'pending',
+        };
+      })
     );
-    showToast(fmt(t.toasts.appliedToAll, { count: photos.length }));
-  }, [activePhoto, photos.length, showToast, t, fmt]);
+    showToast(
+      fmt(syncIncludeCrop ? t.toasts.appliedToAllWithCrop : t.toasts.appliedToAll, {
+        count: photos.length,
+      })
+    );
+  }, [activePhoto, photos.length, syncIncludeCrop, showToast, t, fmt]);
 
   const handleApplyPresetToBatch = useCallback(
     (presetId: string) => {
@@ -589,29 +662,40 @@ export default function App() {
     const clonedCurve = activePhoto.customCurveOverride
       ? activePhoto.customCurveOverride.map((pt) => ({ ...pt }))
       : null;
-    const applied =
+    const hasColorEdits =
       activePhoto.presetId !== null ||
       hasManualEdits(clonedManual) ||
       clonedCurve !== null;
 
     setPhotos((prev) =>
-      prev.map((item) =>
-        item.selected
-          ? {
-              ...item,
-              presetId: activePhoto.presetId,
-              presetStrength: activePhoto.presetStrength,
-              manualAdjustments: JSON.parse(JSON.stringify(clonedManual)),
-              customCurveOverride: clonedCurve
-                ? clonedCurve.map((pt) => ({ ...pt }))
-                : null,
-              status: applied ? 'applied' : 'pending',
-            }
-          : item
+      prev.map((item) => {
+        if (!item.selected) return item;
+        const nextCrop = syncIncludeCrop
+          ? adaptCropForTargetPhoto(activePhoto.crop, item.width, item.height)
+          : item.crop;
+        const applied = hasColorEdits || hasCropEdits(nextCrop);
+        return {
+          ...item,
+          presetId: activePhoto.presetId,
+          presetStrength: activePhoto.presetStrength,
+          manualAdjustments: JSON.parse(JSON.stringify(clonedManual)),
+          customCurveOverride: clonedCurve
+            ? clonedCurve.map((pt) => ({ ...pt }))
+            : null,
+          crop: nextCrop,
+          status: applied ? 'applied' : 'pending',
+        };
+      })
+    );
+    showToast(
+      fmt(
+        syncIncludeCrop
+          ? t.toasts.appliedToSelectedWithCrop
+          : t.toasts.appliedToSelected,
+        { count }
       )
     );
-    showToast(fmt(t.toasts.appliedToSelected, { count }));
-  }, [activePhoto, photos, showToast, t, fmt]);
+  }, [activePhoto, photos, syncIncludeCrop, showToast, t, fmt]);
 
   const handleSaveCustomPreset = useCallback(
     (name: string) => {
@@ -727,6 +811,7 @@ export default function App() {
       if (!p.isSample) URL.revokeObjectURL(p.sourceUrl);
     });
     thumbnailCacheRef.current.clear();
+    setIsCropMode(false);
     setPhotos([]);
     setActivePhotoId(null);
     setProcessedPixels(null);
@@ -833,6 +918,12 @@ export default function App() {
           processedHeight={processedSize.h}
           activePresetName={activePreset?.name ?? null}
           isRendering={isRenderingPreview}
+          isCropMode={isCropMode}
+          cropGrid={cropGrid}
+          isStraightening={isStraightening}
+          onToggleCropMode={setIsCropMode}
+          onChangeCropGrid={setCropGrid}
+          onUpdateCrop={handleUpdateCrop}
           onWebGLStatusChange={setWebglActive}
           onFilesDropped={handleFilesAdded}
           onImportClick={() => fileInputRef.current?.click()}
@@ -840,11 +931,23 @@ export default function App() {
 
         <AdjustmentPanel
           hasActivePhoto={Boolean(activePhoto)}
+          photoWidth={activePhoto?.width ?? 1}
+          photoHeight={activePhoto?.height ?? 1}
           activePresetName={activePreset?.name ?? null}
           presetStrength={activePhoto?.presetStrength ?? 100}
           manual={activePhoto?.manualAdjustments ?? createNeutralParams()}
           effective={effectiveParams}
           histogram={histogram}
+          crop={activePhoto?.crop ?? createDefaultCrop()}
+          isCropMode={isCropMode}
+          cropGrid={cropGrid}
+          syncIncludeCrop={syncIncludeCrop}
+          onToggleCropMode={setIsCropMode}
+          onChangeCropGrid={setCropGrid}
+          onUpdateCrop={handleUpdateCrop}
+          onResetCrop={handleResetCrop}
+          onToggleSyncIncludeCrop={setSyncIncludeCrop}
+          onStraighteningChange={setIsStraightening}
           onChangePresetStrength={handleChangePresetStrength}
           onUpdateManual={handleUpdateManual}
           onUpdateCurve={handleUpdateCurve}
@@ -859,6 +962,8 @@ export default function App() {
         photos={photos}
         activePhotoId={activePhotoId}
         presets={allPresets}
+        syncIncludeCrop={syncIncludeCrop}
+        onToggleSyncIncludeCrop={setSyncIncludeCrop}
         onSelectActive={setActivePhotoId}
         onToggleSelection={handleToggleSelection}
         onSelectAll={handleSelectAll}

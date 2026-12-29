@@ -1,6 +1,6 @@
 {
   "name": "LumaBatch Studio",
-  "description": "Editor fotográfico en lote estilo Lightroom con 72 presets en 9 categorías, vista previa WebGL en tiempo real, Web Workers en paralelo, persistencia local IndexedDB y exportación masiva.",
+  "description": "Lightroom-style batch photo editor with 72 presets across 9 categories, real-time WebGL GPU previews, interactive crop & aspect tools, parallel Web Workers, IndexedDB local persistence, and batch export.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
