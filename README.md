@@ -1,137 +1,137 @@
 # LumaBatch Studio
 
-Aplicación web profesional de edición fotográfica en lote inspirada en **Lightroom** y **Capture One** en modo oscuro neutro, con procesamiento **100% local en el navegador** (cero carga a servidores externos). Combina un motor de vista previa acelerado por GPU (**WebGL**) a 60–120 FPS con un **pool paralelo de Web Workers**, persistencia privada local con **IndexedDB**, **72 presets calibrados en 9 categorías colapsables (8 por categoría)** y exportación masiva a resolución completa en `.ZIP` o carpeta local.
+A privacy-first, Lightroom- and Capture One-inspired dark-room batch photo editor running **100% locally in the browser** (zero cloud uploads). It pairs a GPU-accelerated **WebGL** real-time preview engine (60–120 FPS) with a parallel **Web Worker** pool, private local session persistence in **IndexedDB**, automatic browser language detection (**English / Spanish**), **72 calibrated presets across 9 collapsible categories (8 per category)**, and full-resolution batch export to `.ZIP` or a local folder.
 
 ---
 
-## Arquitectura del Sistema
+## System Architecture
 
-![Arquitectura de LumaBatch Studio](src/assets/images/lumabatch_architecture_72_1798565029703.jpg)
+![LumaBatch Studio Architecture](src/assets/images/lumabatch_architecture_72_1798565029703.jpg)
 
-La aplicación está diseñada en cuatro capas desacopladas que se ejecutan íntegramente en el dispositivo del usuario:
+The application is structured into four decoupled client-side layers that run entirely on the user's device:
 
-1. **Espacio de Trabajo UI (`React 19` · `TypeScript` · `Tailwind CSS v4` · `i18n automático`)**
-   - **Detección Automática de Idioma (`src/i18n/`)**: Cero etiquetas *hardcoded*. Detecta automáticamente el idioma del navegador del usuario (`navigator.languages` / `navigator.language`, con escucha de `languagechange`) soportando Español (`es`) e Inglés (`en`), sincroniza `<html lang>` y `document.title`, e incluye un selector rápido `ES`/`EN` en la barra superior.
-   - **Catálogo de Presets**: Buscador instantáneo, menú desplegable compacto con conteo por categoría y acordeones colapsados por defecto (expandiendo automáticamente la categoría del preset activo).
-   - **Visor Interactivo**: Comparador dividido **Antes / Después**, modos *Editada* y *Original*, botón *Ver original*, zoom, paneo y zona de arrastrar y soltar (*Drag & Drop*).
-   - **Panel de Cuarto Oscuro**: Histograma RGB + Luminancia en vivo, deslizador de intensidad de preset (0–100%), editor interactivo de Curva de Tonos (spline cúbica monótona), Mezclador HSL de 8 bandas, Split Toning, Grano analógico y Viñeta óptica.
-   - **Tira de Carrete (Filmstrip)**: Selección múltiple, filtros (*Todas / Aplicadas / Pendientes*), sincronización en lote y control de **Limpiar sesión** con confirmación en dos pasos.
+1. **Workspace UI (`React 19` · `TypeScript` · `Tailwind CSS v4` · `Automatic i18n`)**
+   - **Automatic Language Detection (`src/i18n/`)**: Zero hardcoded UI labels. Automatically detects the user's browser language (`navigator.languages` / `navigator.language`, listening to `languagechange` events) with full English (`en`) and Spanish (`es`) dictionaries, syncs `<html lang>` and `document.title`, and provides a compact `EN`/`ES` switcher in the top bar.
+   - **Preset Catalog**: Instant search, compact category dropdown with preset counts, and collapsible accordions that start collapsed by default (automatically expanding the category containing the active preset).
+   - **Interactive Viewer**: Split-screen **Before / After** comparator, *Edited* and *Original* modes, hold-to-compare *View Original* toggle, zoom, pan, and drag-and-drop import zone.
+   - **Darkroom Adjustment Panel**: Live RGB + Luminance histogram, global preset intensity slider (0–100%), interactive Tone Curve editor (monotone cubic spline), 8-band HSL Color Mixer, Split Toning, analog Film Grain, and optical Vignette.
+   - **Filmstrip**: Multi-select controls, filters (*All / Applied / Pending*), one-click batch sync, and a two-step **Clear session** control.
 
-2. **Motor Híbrido GPU + Paralelo**
-   - **WebGL GPU Shader Engine (`src/engine/webglRenderer.ts`)**: Ejecuta las 10 etapas del pipeline de color directamente en GPU en `< 2 ms` para respuesta inmediata al mover cualquier deslizador, curva o canal HSL, con respaldo automático a Canvas 2D.
-   - **Pool de Web Workers (`src/engine/workerPool.ts` & `src/workers/imageProcessor.worker.ts`)**: 2 a 4 hilos paralelos con buffers `Transferable` y coalescencia de trabajos para calcular el histograma RGB en vivo, generar miniaturas cacheadas por fotografía (`photoId`) y renderizar exportaciones a resolución completa mediante `OffscreenCanvas`.
+2. **Hybrid GPU + Parallel Processing Engine**
+   - **WebGL GPU Shader Engine (`src/engine/webglRenderer.ts`)**: Runs all 10 stages of the deterministic color pipeline directly on the GPU in `< 2 ms` for zero-lag response while dragging sliders, curves, or HSL controls, with automatic fallback to Canvas 2D.
+   - **Web Worker Pool (`src/engine/workerPool.ts` & `src/workers/imageProcessor.worker.ts`)**: 2–4 parallel worker threads using `Transferable` buffers and job coalescing to compute live RGB histograms, generate per-photo cached preset thumbnails (`photoId`), and render full-resolution exports via `OffscreenCanvas`.
 
-3. **Persistencia Local Privada (`Zero Server Upload`)**
+3. **Private Local Persistence (`Zero Server Upload`)**
    - **IndexedDB (`lumabatch_studio_db`, `src/utils/sessionDb.ts`)**:
-     - `blobs`: Binarios originales escritos una sola vez al importar.
-     - `photos`: Recetas de edición, orden, selección y estado sincronizados con debounce de 300 ms y guardado inmediato al ocultar/cerrar la pestaña (`pagehide` / `visibilitychange`).
-     - `meta`: Fotografía activa, categoría seleccionada y configuración de exportación.
-   - **`localStorage`**: Almacenamiento de **Mis Presets** personalizados con exportación e importación en JSON.
+     - `blobs`: Original image binaries written once on import.
+     - `photos`: Edit recipes, ordering, selection state, and status synced with a 300 ms debounce plus immediate flush on tab hide/unload (`pagehide` / `visibilitychange`).
+     - `meta`: Active photo, selected category, and export configuration.
+   - **`localStorage`**: Stores custom **My Presets** recipes (with JSON import/export) and optional manual language override.
 
-4. **Motor de Exportación en Lote (`src/utils/exportBatch.ts`)**
-   - Exportación paralela a resolución completa en **JPEG**, **PNG** o **WebP** con control de calidad, escala (`Original`, `75%`, `50%`, `2048px`, `1080px`), prefijo de archivo, barra de progreso real y cancelación instantánea.
-   - Soporta empaquetado en archivo **`.ZIP`** (`JSZip`) o guardado directo en carpeta local mediante **File System Access API** (con respaldo automático a `.ZIP` en navegadores sin soporte).
-
----
-
-## Pipeline de Color Determinístico (10 Etapas)
-
-Tanto el shader WebGL como el motor CPU de los Web Workers comparten la misma secuencia matemática de 10 etapas (`src/engine/colorPipeline.ts` y `src/engine/webglRenderer.ts`):
-
-1. **Balance de blancos** (Temperatura y Tinte)
-2. **Dehaze** (Eliminación de bruma atmosférica y turbidez submarina)
-3. **Exposición, Tonos y Contraste** (Altas luces, Sombras, Blancos y Negros)
-4. **Claridad** (Contraste local mediante desenfoque separable)
-5. **Mezclador Blanco y Negro** (pesos R/G/B) o **Mezclador HSL de 8 bandas** (Rojo, Naranja, Amarillo, Verde, Cian, Azul, Púrpura, Magenta)
-6. **Vibrance y Saturación**
-7. **Curva de Tonos** (LUT de 256 valores generada por spline cúbica monótona de Fritsch–Carlson)
-8. **Split Toning** (Tono y saturación independientes para altas luces y sombras)
-9. **Viñeta óptica radial** (Intensidad, punto medio y desvanecimiento)
-10. **Grano analógico procedimental** (Cantidad, tamaño y rugosidad)
+4. **Batch Export Engine (`src/utils/exportBatch.ts`)**
+   - Parallel full-resolution export to **JPEG**, **PNG**, or **WebP** with configurable quality, scaling (`Original`, `75%`, `50%`, `2048px`, `1080px`), filename prefix, real-time progress bar, and instant cancellation.
+   - Supports packaging into a **`.ZIP`** archive (`JSZip`) or saving directly to a local directory via the **File System Access API** (with automatic fallback to `.ZIP` in unsupported browsers).
 
 ---
 
-## Catálogo de Presets (72 Presets · 9 Categorías · 8 por Categoría)
+## Deterministic 10-Stage Color Pipeline
 
-| Categoría | Presets incluidos (8 por categoría) |
+Both the WebGL GPU shader and the CPU Web Worker engine implement the exact same 10-stage mathematical pipeline (`src/engine/colorPipeline.ts` and `src/engine/webglRenderer.ts`):
+
+1. **White Balance** (Temperature & Tint)
+2. **Dehaze** (Atmospheric haze and underwater backscatter removal)
+3. **Exposure, Tone & Contrast** (Exposure, Contrast, Highlights, Shadows, Whites, Blacks)
+4. **Clarity** (Local midtone contrast via separable box blur)
+5. **B&W Channel Mixer** (R/G/B luminance weights) or **8-Band HSL Mixer** (Red, Orange, Yellow, Green, Cyan, Blue, Purple, Magenta)
+6. **Vibrance & Saturation**
+7. **Tone Curve** (256-entry LUT generated via Fritsch–Carlson monotone cubic spline interpolation)
+8. **Split Toning** (Independent hue and saturation for highlights and shadows)
+9. **Optical Radial Vignette** (Amount, midpoint, and feather)
+10. **Procedural Analog Film Grain** (Amount, size, and roughness)
+
+---
+
+## Preset Catalog (72 Presets · 9 Categories · 8 per Category)
+
+| Category | Included Presets (8 per category) |
 | :--- | :--- |
-| **Fotografía Submarina** | Shallow Reef · Deep Blue / Dive · Sunray & Light · Coral Pop · Abyssal Monochrome · Tropical Lagoon · Kelp Forest · Sunken Wreck |
-| **Boudoir & Retrato Íntimo** | Warm Fine Art / Editorial Boudoir · Timeless Noir · Moody Golden Hour · Soft Linen · Cinematic Velvet · Rose Silk · Chiaroscuro Bronze · Morning Window |
+| **Underwater Photography** | Shallow Reef · Deep Blue / Dive · Sunray & Light · Coral Pop · Abyssal Monochrome · Tropical Lagoon · Kelp Forest · Sunken Wreck |
+| **Boudoir & Intimate Portrait** | Warm Fine Art / Editorial Boudoir · Timeless Noir · Moody Golden Hour · Soft Linen · Cinematic Velvet · Rose Silk · Chiaroscuro Bronze · Morning Window |
 | **Film & Vintage** | Portra 400 Classic · Kodak Gold Nostalgia · Fuji Astia / Soft Film · Cinematic Teal & Orange · Retro Matte 70s · CineStill 800T · Ilford HP5 Plus · Kodachrome 64 |
-| **Lifestyle & Luz Natural** | Natural Daylight · Warm Sun-kissed · High-Key / Bright & Airy · Dark & Moody Interior · Classic Matte Monochrome · Coastal Breeze · Urban Coffee · Clean Documentary |
-| **Bodas y Editorial** | Ivory Vows · Editorial Champagne · Garden Romance · Classic Chapel B&W · Golden Reception · Velvet Twilight · Fine Art Medium Format · Tuscany Sun |
-| **Nocturna y Neón Urbano** | Tokyo Neon · Midnight Blade · Amber Streetlights · After Hours Matte · Nocturne Noir · Cyber Emerald · Blue Hour Skyline · Crimson Alley |
-| **Paisaje y Aventura** | Alpine Emerald · Golden Canyon · Nordic Mist · Dramatic Horizon · Autumn Woods · Glacier Crisp · Desert Dunes · Volcanic Monochrome |
-| **Gastronomía y Producto** | Crisp Bistro · Dark Table / Rustic · Fresh Citrus & Greens · Espresso & Roast · Clean Studio Product · Artisan Bakery · Luxury Cosmetics · Cocktail Lounge |
-| **Arquitectura y Minimalismo** | Concrete Brutalist · Scandi Minimal · Steel & Glass · Warm Travertine · Architectural Mono · Terracotta Modern · Zen Timber · Silver Gelatin Arch |
+| **Lifestyle & Natural Light** | Natural Daylight · Warm Sun-kissed · High-Key / Bright & Airy · Dark & Moody Interior · Classic Matte Monochrome · Coastal Breeze · Urban Coffee · Clean Documentary |
+| **Weddings & Editorial** | Ivory Vows · Editorial Champagne · Garden Romance · Classic Chapel B&W · Golden Reception · Velvet Twilight · Fine Art Medium Format · Tuscany Sun |
+| **Night & Urban Neon** | Tokyo Neon · Midnight Blade · Amber Streetlights · After Hours Matte · Nocturne Noir · Cyber Emerald · Blue Hour Skyline · Crimson Alley |
+| **Landscape & Adventure** | Alpine Emerald · Golden Canyon · Nordic Mist · Dramatic Horizon · Autumn Woods · Glacier Crisp · Desert Dunes · Volcanic Monochrome |
+| **Food & Product** | Crisp Bistro · Dark Table / Rustic · Fresh Citrus & Greens · Espresso & Roast · Clean Studio Product · Artisan Bakery · Luxury Cosmetics · Cocktail Lounge |
+| **Architecture & Minimalism** | Concrete Brutalist · Scandi Minimal · Steel & Glass · Warm Travertine · Architectural Mono · Terracotta Modern · Zen Timber · Silver Gelatin Arch |
 
-Además incluye la categoría **Mis Presets** para guardar, reutilizar, importar y exportar recetas propias en JSON.
+Also includes a **My Presets** category to save, reuse, import, and export custom recipes as JSON.
 
 ---
 
-## Estructura del Proyecto
+## Project Structure
 
 ```text
 ├── index.html
 ├── package.json
 ├── vite.config.ts
 └── src/
-    ├── App.tsx                          # Estado principal, sincronización IndexedDB y flujo en lote
-    ├── presets.ts                       # Catálogo de 72 presets, categorías y utilidades de mezcla
-    ├── index.css                        # Tema oscuro neutro de cuarto oscuro (Tailwind CSS v4)
-    ├── assets/images/                   # Diagrama de arquitectura del proyecto
+    ├── App.tsx                          # Core state, IndexedDB sync, and batch workflow
+    ├── presets.ts                       # 72 built-in presets, categories, and blending utilities
+    ├── index.css                        # Neutral dark-room theme (Tailwind CSS v4)
+    ├── assets/images/                   # System architecture diagram
     ├── i18n/
-    │   ├── I18nContext.tsx              # Detección automática del idioma del navegador + cambio ES/EN
-    │   └── translations.ts              # Diccionarios completos ES/EN (UI, tooltips, avisos y 72 presets)
+    │   ├── I18nContext.tsx              # Automatic browser language detection + EN/ES switcher
+    │   └── translations.ts              # Complete EN/ES dictionaries (UI, tooltips, toasts, 72 presets)
     ├── types/
-    │   └── editor.ts                    # Tipos de parámetros, presets, fotos, histograma y exportación
+    │   └── editor.ts                    # Types for parameters, presets, photos, histograms, and export
     ├── engine/
-    │   ├── colorPipeline.ts             # Motor determinístico de 10 etapas (CPU / exportación)
-    │   ├── webglRenderer.ts             # Shader WebGL en GPU para vista previa en tiempo real
-    │   └── workerPool.ts                # Pool paralelo de Web Workers con coalescencia y caché
+    │   ├── colorPipeline.ts             # Deterministic 10-stage color engine (CPU / export)
+    │   ├── webglRenderer.ts             # WebGL GPU shader for real-time previews
+    │   └── workerPool.ts                # Parallel Web Worker pool with coalescing & caching
     ├── workers/
-    │   └── imageProcessor.worker.ts     # Worker dedicado para histogramas, miniaturas y exportación
+    │   └── imageProcessor.worker.ts     # Dedicated worker for histograms, thumbnails, and export
     ├── utils/
-    │   ├── sessionDb.ts                 # Capa de persistencia local privada con IndexedDB
-    │   ├── samplePhotos.ts              # Decodificación de imágenes y reconstrucción desde IndexedDB
-    │   └── exportBatch.ts               # Exportador paralelo a .ZIP (JSZip) o carpeta local
+    │   ├── sessionDb.ts                 # Private local persistence layer using IndexedDB
+    │   ├── samplePhotos.ts              # Image decoding and IndexedDB session rehydration
+    │   └── exportBatch.ts               # Parallel batch exporter to .ZIP (JSZip) or local folder
     └── components/
-        ├── TopBar.tsx                   # Barra superior de acciones y progreso de exportación
-        ├── PresetPanel.tsx              # Catálogo colapsable con buscador y filtro desplegable
-        ├── ImageViewer.tsx              # Visor WebGL interactivo con comparador Antes/Después
-        ├── AdjustmentPanel.tsx          # Panel derecho de controles de cuarto oscuro
-        ├── RgbHistogram.tsx             # Histograma RGB + Luminancia en tiempo real
-        ├── ToneCurveEditor.tsx          # Editor interactivo de curva spline
-        ├── HslMixer.tsx                 # Mezclador cromático HSL de 8 bandas
-        ├── Filmstrip.tsx                # Carrete inferior, selección múltiple y limpiar sesión
-        └── ExportModal.tsx              # Modal de configuración y seguimiento de exportación
+        ├── TopBar.tsx                   # Action bar, language switcher, and export progress
+        ├── PresetPanel.tsx              # Collapsible catalog with instant search & category filter
+        ├── ImageViewer.tsx              # Interactive WebGL viewer with Before/After comparator
+        ├── AdjustmentPanel.tsx          # Right-hand darkroom controls panel
+        ├── RgbHistogram.tsx             # Real-time RGB + Luminance histogram
+        ├── ToneCurveEditor.tsx          # Interactive spline tone curve editor
+        ├── HslMixer.tsx                 # 8-band HSL color mixer
+        ├── Filmstrip.tsx                # Bottom filmstrip, multi-select, and clear session
+        └── ExportModal.tsx              # Batch export settings and progress modal
 ```
 
 ---
 
-## Ejecución Local
+## Local Development
 
 ```bash
-# 1. Instalar dependencias
+# 1. Install dependencies
 npm install
 
-# 2. Iniciar servidor de desarrollo (puerto 3000)
+# 2. Start the development server (port 3000)
 npm run dev
 
-# 3. Verificar tipos TypeScript
+# 3. Run TypeScript type checking
 npm run lint
 
-# 4. Compilar para producción
+# 4. Build for production
 npm run build
 ```
 
 ---
 
-## Tecnologías Principales
+## Tech Stack
 
 - **React 19** + **TypeScript** + **Vite**
 - **Tailwind CSS v4** + **Lucide React**
-- **WebGL** (renderizado de vista previa en tiempo real en GPU)
+- **WebGL** (real-time GPU preview rendering)
 - **Web Workers** + **OffscreenCanvas** + **Transferable ArrayBuffers**
-- **IndexedDB** + **localStorage** (persistencia local sin backend)
-- **JSZip** + **File System Access API** (exportación en lote)
+- **IndexedDB** + **localStorage** (local-first persistence with zero backend)
+- **JSZip** + **File System Access API** (batch export)
