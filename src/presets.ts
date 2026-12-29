@@ -393,9 +393,8 @@ export const BUILT_IN_PRESETS: PresetDefinition[] = [
     id: 'boudoir-warm-fine-art',
     number: 9,
     name: 'Warm Fine Art / Editorial Boudoir',
-    subtitle: 'Exact Reference Preset',
+    subtitle: 'Warm Analog · Medium Format',
     category: 'boudoir',
-    featured: true,
     description:
       'Warm medium-format analog boudoir aesthetic: creamy highlights, velvety blacks (Y=12), radiant golden skin, and Portra grain.',
     params: defineParams({

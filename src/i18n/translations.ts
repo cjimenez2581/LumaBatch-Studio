@@ -44,7 +44,6 @@ export interface TranslationDictionary {
     emptyCustomHint: string;
     activeTag: string;
     previewAlt: string;
-    referenceTag: string;
     applyToBatch: string;
     deletePresetAria: string;
     categories: Record<PresetCategory | 'all', string>;
@@ -313,7 +312,6 @@ const ES_TRANSLATIONS: TranslationDictionary = {
     emptyCustomHint: 'Ajusta una foto en el panel derecho y pulsa «Guardar preset».',
     activeTag: 'Activo',
     previewAlt: 'Vista previa {name}',
-    referenceTag: 'Referencia',
     applyToBatch: 'Aplicar a todo el lote',
     deletePresetAria: 'Eliminar preset {name}',
     categories: {
@@ -339,7 +337,7 @@ const ES_TRANSLATIONS: TranslationDictionary = {
     'uw-tropical-turquoise': 'Turquesa Cristal · Snorkel',
     'uw-kelp-emerald': 'Aguas Verdes · Agua Fría',
     'uw-wreck-mystery': 'Pecio Profundo · Dramático',
-    'boudoir-warm-fine-art': 'Preset de Referencia Exacto',
+    'boudoir-warm-fine-art': 'Cálido Analógico · Formato Medio',
     'boudoir-timeless-noir': 'Blanco y Negro Boudoir',
     'boudoir-moody-golden': 'Ámbar Íntimo',
     'boudoir-soft-linen': 'High-Key Etéreo',
@@ -697,7 +695,6 @@ const EN_TRANSLATIONS: TranslationDictionary = {
     emptyCustomHint: 'Edit a photo in the right panel and click "Save preset".',
     activeTag: 'Active',
     previewAlt: '{name} preview',
-    referenceTag: 'Reference',
     applyToBatch: 'Apply to entire batch',
     deletePresetAria: 'Delete preset {name}',
     categories: {
@@ -723,7 +720,7 @@ const EN_TRANSLATIONS: TranslationDictionary = {
     'uw-tropical-turquoise': 'Crystal Turquoise · Snorkel',
     'uw-kelp-emerald': 'Green Water · Cold Dive',
     'uw-wreck-mystery': 'Deep Wreck · Dramatic',
-    'boudoir-warm-fine-art': 'Exact Reference Preset',
+    'boudoir-warm-fine-art': 'Warm Analog · Medium Format',
     'boudoir-timeless-noir': 'Boudoir Black & White',
     'boudoir-moody-golden': 'Intimate Amber',
     'boudoir-soft-linen': 'Ethereal High-Key',

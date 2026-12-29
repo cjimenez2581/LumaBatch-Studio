@@ -348,11 +348,6 @@ export const PresetPanel: React.FC<PresetPanelProps> = React.memo(({
                                 )}
                               </div>
                               <p className="text-[11px] text-[#7D8593] truncate mt-0.5">
-                                {preset.featured ? (
-                                  <span className="text-[#E5A93B] font-medium">
-                                    {t.presetPanel.referenceTag} ·{' '}
-                                  </span>
-                                ) : null}
                                 {subtitle}
                               </p>
                             </div>
