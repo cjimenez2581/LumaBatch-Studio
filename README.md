@@ -1,6 +1,9 @@
 # LumaBatch Studio
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-E5A93B.svg)](https://cjimenez2581.github.io/LumaBatch-Studio/)
+
+![LumaBatch Studio](public/og-image.png)
 
 A privacy-first, Lightroom- and Capture One-inspired dark-room batch photo editor running **100% locally in the browser** (zero cloud uploads). It pairs a GPU-accelerated **WebGL** real-time preview engine (60–120 FPS) with a parallel **Web Worker** pool, private local session persistence in **IndexedDB**, automatic browser language detection (**English / Spanish**), **72 calibrated presets across 9 collapsible categories (8 per category)**, and full-resolution batch export to `.ZIP` or a local folder.
 
