@@ -2,6 +2,7 @@ import React from 'react';
 import {
   Download,
   Globe,
+  Info,
   Layers,
   RotateCcw,
   Upload,
@@ -18,6 +19,7 @@ interface TopBarProps {
   onApplyToAll: () => void;
   onResetActive: () => void;
   onOpenExport: () => void;
+  onOpenAbout: () => void;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
@@ -29,6 +31,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   onApplyToAll,
   onResetActive,
   onOpenExport,
+  onOpenAbout,
 }) => {
   const { locale, toggleLocale, t } = useI18n();
 
@@ -96,6 +99,16 @@ export const TopBar: React.FC<TopBarProps> = ({
             <span className="font-mono text-[11px]">{batchProgress.percentage}%</span>
           </div>
         )}
+
+        <button
+          type="button"
+          onClick={onOpenAbout}
+          aria-label={t.topBar.aboutAria}
+          title={t.topBar.aboutTitle}
+          className="inline-flex items-center justify-center p-1.5 text-[#9AA2B1] hover:text-[#F3F4F6] hover:bg-[#1E2229] border border-[#262A32] rounded-md transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#E5A93B]"
+        >
+          <Info className="w-3.5 h-3.5 text-[#7D8593]" />
+        </button>
 
         <button
           type="button"

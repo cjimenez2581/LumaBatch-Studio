@@ -1,5 +1,7 @@
 # LumaBatch Studio
 
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 A privacy-first, Lightroom- and Capture One-inspired dark-room batch photo editor running **100% locally in the browser** (zero cloud uploads). It pairs a GPU-accelerated **WebGL** real-time preview engine (60–120 FPS) with a parallel **Web Worker** pool, private local session persistence in **IndexedDB**, automatic browser language detection (**English / Spanish**), **72 calibrated presets across 9 collapsible categories (8 per category)**, and full-resolution batch export to `.ZIP` or a local folder.
 
 ---
@@ -137,3 +139,23 @@ npm run build
 - **Web Workers** + **OffscreenCanvas** + **Transferable ArrayBuffers**
 - **IndexedDB** + **localStorage** (local-first persistence with zero backend)
 - **JSZip** + **File System Access API** (batch export)
+
+---
+
+## License & Attribution
+
+This project is licensed under the **Apache License 2.0** — see the [LICENSE](LICENSE) and [NOTICE](NOTICE) files for details.
+
+You are free to use, modify, and distribute this software (including for commercial purposes), provided that you:
+
+1. Include a copy of the [LICENSE](LICENSE) and retain all copyright notices.
+2. Preserve the attribution in the [NOTICE](NOTICE) file crediting **Christopher Jimenez** ([LinkedIn](https://www.linkedin.com/in/christopherjv/) · [Repository](https://github.com/cjimenez2581/LumaBatch-Studio)).
+3. Clearly document any significant changes made to modified files.
+
+### Citation
+
+If you use or reference **LumaBatch Studio** in a project, article, or derivative work, please cite it as:
+
+> Jimenez, C. (2026). *LumaBatch Studio*. GitHub. https://github.com/cjimenez2581/LumaBatch-Studio
+
+You can also use GitHub's **"Cite this repository"** button (powered by [CITATION.cff](CITATION.cff)).

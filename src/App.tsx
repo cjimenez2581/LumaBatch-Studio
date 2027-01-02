@@ -4,6 +4,7 @@
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AboutModal } from './components/AboutModal';
 import { AdjustmentPanel } from './components/AdjustmentPanel';
 import { ExportModal } from './components/ExportModal';
 import { Filmstrip } from './components/Filmstrip';
@@ -130,6 +131,7 @@ export default function App() {
 
   // Export modal & batch state
   const [exportOpen, setExportOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [exportConfig, setExportConfig] = useState<ExportConfig>({
     format: 'image/jpeg',
     quality: 92,
@@ -891,6 +893,7 @@ export default function App() {
         onApplyToAll={handleApplyToAll}
         onResetActive={handleResetActive}
         onOpenExport={() => setExportOpen(true)}
+        onOpenAbout={() => setAboutOpen(true)}
       />
 
       {/* Main 3-Column Darkroom Workspace */}
@@ -997,6 +1000,9 @@ export default function App() {
         onCancelExport={handleCancelExport}
         onClose={() => setExportOpen(false)}
       />
+
+      {/* About & Attribution Modal */}
+      <AboutModal isOpen={aboutOpen} onClose={() => setAboutOpen(false)} />
 
       {/* Subtle Floating Toast Notification */}
       {toast && (

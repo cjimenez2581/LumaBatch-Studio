@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: LumaBatch Studio
+message: "If you use or build upon LumaBatch Studio, please cite it using the metadata below."
+type: software
+authors:
+  - given-names: Christopher
+    family-names: Jimenez
+    website: "https://www.linkedin.com/in/christopherjv/"
+repository-code: "https://github.com/cjimenez2581/LumaBatch-Studio"
+license: Apache-2.0
+keywords:
+  - photo-editor
+  - batch-processing
+  - webgl
+  - color-grading
+  - presets
+  - react
+  - typescript

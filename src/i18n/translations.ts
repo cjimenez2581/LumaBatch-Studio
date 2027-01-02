@@ -29,6 +29,8 @@ export interface TranslationDictionary {
     exportBatch: string;
     languageSwitchAria: string;
     languageSwitchTitle: string;
+    aboutAria: string;
+    aboutTitle: string;
   };
   presetPanel: {
     catalogTitle: string;
@@ -230,6 +232,20 @@ export interface TranslationDictionary {
     close: string;
     exportAction: string;
   };
+  aboutModal: {
+    subtitle: string;
+    closeAria: string;
+    privacyNote: string;
+    createdBy: string;
+    licenseLabel: string;
+    licenseDescription: string;
+    viewLicense: string;
+    viewNotice: string;
+    citationLabel: string;
+    copyCitation: string;
+    copied: string;
+    close: string;
+  };
   exportRuntime: {
     readSourceFailed: string;
     noSelectedPhotos: string;
@@ -297,6 +313,8 @@ const ES_TRANSLATIONS: TranslationDictionary = {
     exportBatch: 'Exportar lote',
     languageSwitchAria: 'Cambiar idioma de la interfaz',
     languageSwitchTitle: 'Idioma de la interfaz (detectado automáticamente)',
+    aboutAria: 'Acerca de LumaBatch Studio',
+    aboutTitle: 'Acerca de y Licencia',
   },
   presetPanel: {
     catalogTitle: 'Catálogo de Presets',
@@ -622,6 +640,22 @@ const ES_TRANSLATIONS: TranslationDictionary = {
     close: 'Cerrar',
     exportAction: 'Exportar {count} {unit}',
   },
+  aboutModal: {
+    subtitle: 'Editor fotográfico por lotes 100% local · WebGL + Web Workers',
+    closeAria: 'Cerrar ventana de información',
+    privacyNote:
+      'Todo el procesamiento ocurre localmente en tu navegador (WebGL, Web Workers e IndexedDB). Tus fotos nunca se suben a ningún servidor.',
+    createdBy: 'Creado por',
+    licenseLabel: 'Licencia y atribución',
+    licenseDescription:
+      'Software de código abierto bajo Apache License 2.0. Puedes usarlo, modificarlo y distribuirlo libremente (incluso con fines comerciales) conservando el aviso de copyright y la atribución del archivo NOTICE.',
+    viewLicense: 'Ver LICENSE',
+    viewNotice: 'Ver NOTICE',
+    citationLabel: 'Citar este proyecto',
+    copyCitation: 'Copiar cita',
+    copied: 'Copiado',
+    close: 'Cerrar',
+  },
   exportRuntime: {
     readSourceFailed: 'No se pudo leer el archivo fuente de {name}',
     noSelectedPhotos: 'No hay fotos seleccionadas para exportar.',
@@ -680,6 +714,8 @@ const EN_TRANSLATIONS: TranslationDictionary = {
     exportBatch: 'Export batch',
     languageSwitchAria: 'Switch interface language',
     languageSwitchTitle: 'Interface language (auto-detected from browser)',
+    aboutAria: 'About LumaBatch Studio',
+    aboutTitle: 'About & License',
   },
   presetPanel: {
     catalogTitle: 'Preset Catalog',
@@ -1004,6 +1040,22 @@ const EN_TRANSLATIONS: TranslationDictionary = {
     cancelExport: 'Cancel export',
     close: 'Close',
     exportAction: 'Export {count} {unit}',
+  },
+  aboutModal: {
+    subtitle: '100% local batch photo editor · WebGL + Web Workers',
+    closeAria: 'Close about dialog',
+    privacyNote:
+      'All processing runs locally in your browser (WebGL, Web Workers, and IndexedDB). Your photos are never uploaded to any server.',
+    createdBy: 'Created by',
+    licenseLabel: 'License & Attribution',
+    licenseDescription:
+      'Open-source software licensed under Apache License 2.0. You are free to use, modify, and distribute it (including commercially) while preserving the copyright and NOTICE attribution.',
+    viewLicense: 'View LICENSE',
+    viewNotice: 'View NOTICE',
+    citationLabel: 'Cite this project',
+    copyCitation: 'Copy citation',
+    copied: 'Copied',
+    close: 'Close',
   },
   exportRuntime: {
     readSourceFailed: 'Could not read source file for {name}',
